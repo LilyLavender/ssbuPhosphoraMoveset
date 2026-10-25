@@ -89,22 +89,22 @@ extern "C" fn mods_mounted(_ev: arcropolis_api::Event) {
 	param_config::disable_kirby_copy(*FIGHTER_KIND_ZELDA, marked_slots.clone());
 	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("walk_accel_mul"), 0, 0.15));
 	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("walk_accel_add"), 0, 0.11));
-	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("walk_accel_max"), 0, 1.05));
+	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("walk_speed_max"), 0, 1.05));
 	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("walk_middle_ratio"), 0, 0.35));
 	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("ground_brake"), 0, 0.13));
 	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("run_accel_mul"), 0, 0.11));
 	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("run_accel_add"), 0, 0.04));
 	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("run_speed_max"), 0, 1.55));
 	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("dash_speed"), 0, 1.9));
-	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("jump_inital_y"), 0, 18.2655));
+	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("jump_initial_y"), 0, 18.2655));
 	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("jump_y"), 0, 33.21));
 	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("mini_jump_y"), 0, 16.02));
 	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("jump_aerial_y"), 0, 33.21));
 	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("jump_speed_x"), 0, 0.95));
 	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("jump_speed_x_mul"), 0, 0.8));
 	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("jump_speed_x_max"), 0, 1.2));
-	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("jump_aerial_speed_x_max"), 0, 1.0));
-	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("air_accel_y_stable"), 0, 1.1));
+	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("jump_aerial_speed_x_mul"), 0, 1.0));
+	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("air_speed_y_stable"), 0, 1.1));
 	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("dive_speed_y"), 0, 2.064));
 
     if lowest_color == -1 {
@@ -152,7 +152,7 @@ extern "C" fn mods_mounted(_ev: arcropolis_api::Event) {
 		is_plural_message: the_csk_collection_api::BoolType::Overwrite(false), 
 		is_plural_narration: the_csk_collection_api::BoolType::Overwrite(false), 
 		is_article: the_csk_collection_api::BoolType::Overwrite(false), 
-		unk_0x112b7bb52a: the_csk_collection_api::BoolType::Overwrite(false), 
+		has_multiple_face: the_csk_collection_api::BoolType::Overwrite(false), 
 		result_pf0: the_csk_collection_api::BoolType::Overwrite(true), 
 		result_pf1: the_csk_collection_api::BoolType::Overwrite(true), 
 		result_pf2: the_csk_collection_api::BoolType::Overwrite(true), 
