@@ -14,7 +14,7 @@ unsafe extern "C" fn zelda_dein_move_exec(weapon: &mut L2CWeaponCommon) -> L2CVa
 	let homing_frame = WorkModule::get_float(w_boma, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_HOMING_FRAME);
 	let speed_limit = WorkModule::get_float(w_boma, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_SPEED_LIMIT);
 	let accel = WorkModule::get_float(w_boma, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_ACCEL);
-	let status_frame = weapon.global_table[0xe].get_f32();
+	let status_frame = weapon.global_table[STATUS_FRAME].get_f32();
 
 	// Declare x and y speeds
 	let init_speed_x = WorkModule::get_float(w_boma, WEAPON_ZELDA_DEIN_STATUS_WORK_ID_INIT_SPEED_X);

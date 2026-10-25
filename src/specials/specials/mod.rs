@@ -35,7 +35,7 @@ unsafe extern "C" fn zelda_specials_main_loop(fighter: &mut L2CFighterCommon) ->
 
     let is_end = MotionModule::is_end(fighter.module_accessor);
     if is_end {
-        if fighter.global_table[0x16] == *SITUATION_KIND_GROUND {
+        if fighter.global_table[SITUATION_KIND] == *SITUATION_KIND_GROUND {
             fighter.change_status(FIGHTER_STATUS_KIND_WAIT.into(), false.into());
         } else {
             fighter.change_status(FIGHTER_STATUS_KIND_FALL.into(), false.into());
@@ -43,8 +43,8 @@ unsafe extern "C" fn zelda_specials_main_loop(fighter: &mut L2CFighterCommon) ->
     }
     
     let is_changing = StatusModule::is_changing(fighter.module_accessor);
-    if is_changing || fighter.global_table[0x17].get_i32() != fighter.global_table[0x16].get_i32() {
-        if fighter.global_table[0x16] == *SITUATION_KIND_GROUND {
+    if is_changing || fighter.global_table[PREV_SITUATION_KIND].get_i32() != fighter.global_table[SITUATION_KIND].get_i32() {
+        if fighter.global_table[SITUATION_KIND] == *SITUATION_KIND_GROUND {
             KineticModule::change_kinetic(fighter.module_accessor, *FIGHTER_KINETIC_TYPE_GROUND_STOP);
             GroundModule::correct(fighter.module_accessor, smash::app::GroundCorrectKind(*GROUND_CORRECT_KIND_GROUND_CLIFF_STOP_ATTACK));
             fighter.sub_fighter_cliff_check(GROUND_CLIFF_CHECK_KIND_NONE.into());

@@ -19,6 +19,7 @@ smash_singletons = { git = "https://github.com/WuBoytH/smash_singletons.git" }
 arcropolis-api = { git = "https://github.com/Raytwo/arcropolis_api" }
 the_csk_collection_api = { git = "https://github.com/Coolsonickirby/the_csk_collection_api.git" }
 param_config = { git = "https://github.com/csharpm7/lib_paramconfig.git"}
+table_const = { git = "https://github.com/WuBoytH/table-const" }
 
 [build-dependencies]
 uuid = "=1.20.0"

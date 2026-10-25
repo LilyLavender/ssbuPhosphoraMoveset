@@ -24,6 +24,7 @@ use {
     smash_script::*,
     smashline::{*, Priority::*}
 };
+use table_const::*;
 
 // zelda flags
 const FIGHTER_ZELDA_INSTANCE_WORK_ID_FLAG_ATTACK_HI_4_CANCEL : i32 = 0x200000E6;

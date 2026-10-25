@@ -9,7 +9,7 @@ unsafe extern "C" fn zelda_attack11_main(fighter: &mut L2CFighterCommon) -> L2CV
         return smashline::original_status(Main, fighter, *FIGHTER_STATUS_KIND_ATTACK)(fighter);
     }
 	let boma = fighter.module_accessor;
-	if fighter.global_table[0xe].get_f32() >= 7.0 {
+	if fighter.global_table[STATUS_FRAME].get_f32() >= 7.0 {
         let stick_x = ControlModule::get_stick_x(boma);
         let stick_y = ControlModule::get_stick_y(boma);
         let facing_left = PostureModule::lr(boma) < 0.0;
