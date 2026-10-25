@@ -174,7 +174,7 @@ extern "C" fn mods_mounted(_ev: arcropolis_api::Event) {
 				(0x1BFB79118F /* characall_label_article_c05 */, the_csk_collection_api::Hash40Type::Overwrite(0x0)), 
 				(0x1B62704035 /* characall_label_article_c06 */, the_csk_collection_api::Hash40Type::Overwrite(0x0)), 
 				(0x1B157770A3 /* characall_label_article_c07 */, the_csk_collection_api::Hash40Type::Overwrite(0x0)), 
-				(0x160ab9eb98, the_csk_collection_api::Hash40Type::Overwrite(0xEC3FFC996 /* ui_chara_zelda */)),
+				(0x160ab9eb98 /* original_ui_chara_hash */, the_csk_collection_api::Hash40Type::Overwrite(0xEC3FFC996 /* ui_chara_zelda */)),
 		])), 
 		extra_index_maps: the_csk_collection_api::UnsignedByteMap::Overwrite(std::collections::HashMap::from([
 				(0x915C075DE /* c00_index */, the_csk_collection_api::UnsignedByteType::Overwrite(0)), 
@@ -201,7 +201,7 @@ extern "C" fn mods_mounted(_ev: arcropolis_api::Event) {
 				(0x9AA4B79BD /* c05_group */, the_csk_collection_api::UnsignedByteType::Overwrite(0)), 
 				(0x99BA36320 /* c06_group */, the_csk_collection_api::UnsignedByteType::Overwrite(0)), 
 				(0x93DD46894 /* c07_group */, the_csk_collection_api::UnsignedByteType::Overwrite(0)), 
-				(0x11895f00fc, the_csk_collection_api::UnsignedByteType::Overwrite(lowest_color as _)),
+				(0x11895f00fc /* color_start_index */, the_csk_collection_api::UnsignedByteType::Overwrite(lowest_color as _)),
 		])), 
 		..std::default::Default::default()
 	});
