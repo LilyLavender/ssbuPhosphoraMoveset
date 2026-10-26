@@ -101,7 +101,6 @@ unsafe extern "C" fn get_boma_of_closest_player(actor_id: usize) -> *mut smash::
     let actor_boma = sv_battle_object::module_accessor(actor_id as u32);
     let actor_x = PostureModule::pos_x(actor_boma);
     let actor_y = PostureModule::pos_y(actor_boma);
-    let facing = PostureModule::lr(actor_boma);
 
     // Calculate distances
     for (i, curr) in bomas.iter_mut().enumerate() {
@@ -212,13 +211,13 @@ unsafe extern "C" fn zelda_dein_effect_move(agent: &mut L2CAgentBase) {
 	}
 }
 
-unsafe extern "C" fn zelda_dein_s_game_move(agent: &mut L2CAgentBase) {
+unsafe extern "C" fn zelda_dein_s_game_move(_agent: &mut L2CAgentBase) {
 }
 
-unsafe extern "C" fn zelda_dein_s_effect_move(agent: &mut L2CAgentBase) { 
+unsafe extern "C" fn zelda_dein_s_effect_move(_agent: &mut L2CAgentBase) { 
 }
 
-unsafe extern "C" fn zelda_dein_s_sound_move(agent: &mut L2CAgentBase) {
+unsafe extern "C" fn zelda_dein_s_sound_move(_agent: &mut L2CAgentBase) {
 }
 
 unsafe extern "C" fn zelda_dein_move_pre(weapon: &mut L2CWeaponCommon) -> L2CValue {

@@ -1,6 +1,6 @@
 use super::*;
 
-unsafe extern "C" fn zelda_game_attack11(agent: &mut L2CAgentBase) {
+unsafe extern "C" fn zelda_game_attack11(_agent: &mut L2CAgentBase) {
 	
 }
 
@@ -31,7 +31,7 @@ unsafe extern "C" fn zelda_attack11_main(fighter: &mut L2CFighterCommon) -> L2CV
 	//fighter.status_Attack_Main();
 }
 
-unsafe extern "C" fn zelda_effect_attack11(agent: &mut L2CAgentBase) {
+unsafe extern "C" fn zelda_effect_attack11(_agent: &mut L2CAgentBase) {
 
 }
 

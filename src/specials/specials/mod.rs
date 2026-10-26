@@ -15,7 +15,7 @@ unsafe extern "C" fn zelda_game_specialsstart(agent: &mut L2CAgentBase) {
     }
 }
 
-unsafe extern "C" fn zelda_game_specialsend(agent: &mut L2CAgentBase) {
+unsafe extern "C" fn zelda_game_specialsend(_agent: &mut L2CAgentBase) {
 }
 
 unsafe extern "C" fn zelda_specials_main(fighter: &mut L2CFighterCommon) -> L2CValue {
