@@ -2,7 +2,7 @@ use super::*;
 
 unsafe extern "C" fn zelda_game_attackairn(agent: &mut L2CAgentBase) {
     if macros::is_excute(agent) {
-		KineticModule::add_speed(agent.module_accessor, &Vector3f{x: 0.0, y: 0.6, z: 0.0});
+		KineticModule::add_speed(agent.module_accessor, &Vector3f{x: 0.0, y: ATTACK_AIR_N_ADD_SPEED_Y, z: 0.0});
 	}
 	frame(agent.lua_state_agent, 4.0);
     if macros::is_excute(agent) {
@@ -42,7 +42,7 @@ unsafe extern "C" fn zelda_game_attackairn(agent: &mut L2CAgentBase) {
 
 unsafe extern "C" fn zelda_game_attackairf(agent: &mut L2CAgentBase) {
     if macros::is_excute(agent) {
-		KineticModule::add_speed(agent.module_accessor, &Vector3f{x: 0.0, y: 0.8, z: 0.0});
+		KineticModule::add_speed(agent.module_accessor, &Vector3f{x: 0.0, y: ATTACK_AIR_F_ADD_SPEED_Y, z: 0.0});
 	}
 	frame(agent.lua_state_agent, 5.0);
     if macros::is_excute(agent) {
@@ -79,7 +79,7 @@ unsafe extern "C" fn zelda_effect_attackairf(agent: &mut L2CAgentBase) {
 
 unsafe extern "C" fn zelda_game_attackairb(agent: &mut L2CAgentBase) {
     if macros::is_excute(agent) {
-		KineticModule::add_speed(agent.module_accessor, &Vector3f{x: 0.0, y: 0.8, z: 0.0});
+		KineticModule::add_speed(agent.module_accessor, &Vector3f{x: 0.0, y: ATTACK_AIR_B_ADD_SPEED_Y, z: 0.0});
 	}
 	macros::FT_MOTION_RATE(agent, 0.5);
     frame(agent.lua_state_agent, 3.0);
@@ -113,7 +113,7 @@ unsafe extern "C" fn zelda_effect_attackairb(agent: &mut L2CAgentBase) {
 
 unsafe extern "C" fn zelda_game_attackairhi(agent: &mut L2CAgentBase) {
     if macros::is_excute(agent) {
-		KineticModule::add_speed(agent.module_accessor, &Vector3f{x: 0.0, y: 1.2, z: 0.0});
+		KineticModule::add_speed(agent.module_accessor, &Vector3f{x: 0.0, y: ATTACK_AIR_HI_ADD_SPEED_Y, z: 0.0});
 	}
 	frame(agent.lua_state_agent, 5.0);
     if macros::is_excute(agent) {
@@ -121,7 +121,7 @@ unsafe extern "C" fn zelda_game_attackairhi(agent: &mut L2CAgentBase) {
     }
 	let mut mult = 1.0;
 	if WorkModule::is_flag(agent.module_accessor, FIGHTER_ZELDA_INSTANCE_WORK_ID_FLAG_ATTACK_HI_4_CANCEL) {
-		mult = 1.5;
+		mult = ATTACK_AIR_HI_CANCEL_DAMAGE_MUL;
 	}
     frame(agent.lua_state_agent, 14.0);
     if macros::is_excute(agent) {
@@ -155,7 +155,7 @@ unsafe extern "C" fn zelda_effect_attackairhi(agent: &mut L2CAgentBase) {
 
 unsafe extern "C" fn zelda_game_attackairlw(agent: &mut L2CAgentBase) {
     if macros::is_excute(agent) {
-		KineticModule::add_speed(agent.module_accessor, &Vector3f{x: 0.0, y: 1.0, z: 0.0});
+		KineticModule::add_speed(agent.module_accessor, &Vector3f{x: 0.0, y: ATTACK_AIR_LW_ADD_SPEED_Y, z: 0.0});
 	}
 	frame(agent.lua_state_agent, 3.0);
     if macros::is_excute(agent) {

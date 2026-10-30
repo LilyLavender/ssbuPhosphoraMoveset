@@ -21,6 +21,7 @@ use {
     smashline::{*, Priority::*}
 };
 use table_const::*;
+pub use variables::*;
 
 // zelda flags
 const FIGHTER_ZELDA_INSTANCE_WORK_ID_FLAG_ATTACK_HI_4_CANCEL : i32 = 0x200000E6;
@@ -37,10 +38,6 @@ const WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_SPEED_LIMIT : i32 = 0x5;
 const WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_ACCEL : i32 = 0x6;
 const WEAPON_ZELDA_DEIN_STATUS_WORK_ID_INIT_SPEED_X : i32 = 0x7;
 const WEAPON_ZELDA_DEIN_STATUS_WORK_ID_INIT_SPEED_Y : i32 = 0x8;
-// consts
-const DEIN_TYPE_DIFFUSION : i32 = 0;
-const DEIN_TYPE_SPEAD : i32 = 1;
-const DEIN_TYPE_BIG : i32 = 2;
 
 pub static mut MARKED_COLORS: [bool; 256] = [false; 256];
 
@@ -84,25 +81,25 @@ extern "C" fn mods_mounted(_ev: arcropolis_api::Event) {
     }
 
 	param_config::disable_kirby_copy(*FIGHTER_KIND_ZELDA, marked_slots.clone());
-	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("walk_accel_mul"), 0, 0.15));
-	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("walk_accel_add"), 0, 0.11));
-	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("walk_speed_max"), 0, 1.05));
-	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("walk_middle_ratio"), 0, 0.35));
-	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("ground_brake"), 0, 0.13));
-	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("run_accel_mul"), 0, 0.11));
-	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("run_accel_add"), 0, 0.04));
-	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("run_speed_max"), 0, 1.55));
-	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("dash_speed"), 0, 1.9));
-	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("jump_initial_y"), 0, 18.2655));
-	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("jump_y"), 0, 33.21));
-	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("mini_jump_y"), 0, 16.02));
-	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("jump_aerial_y"), 0, 33.21));
-	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("jump_speed_x"), 0, 0.95));
-	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("jump_speed_x_mul"), 0, 0.8));
-	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("jump_speed_x_max"), 0, 1.2));
-	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("jump_aerial_speed_x_mul"), 0, 1.0));
-	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("air_speed_y_stable"), 0, 1.1));
-	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("dive_speed_y"), 0, 2.064));
+	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("walk_accel_mul"), 0, PARAM_WALK_ACCEL_MUL));
+	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("walk_accel_add"), 0, PARAM_WALK_ACCEL_ADD));
+	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("walk_speed_max"), 0, PARAM_WALK_SPEED_MAX));
+	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("walk_middle_ratio"), 0, PARAM_WALK_MIDDLE_RATIO));
+	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("ground_brake"), 0, PARAM_GROUND_BRAKE));
+	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("run_accel_mul"), 0, PARAM_RUN_ACCEL_MUL));
+	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("run_accel_add"), 0, PARAM_RUN_ACCEL_ADD));
+	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("run_speed_max"), 0, PARAM_RUN_SPEED_MAX));
+	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("dash_speed"), 0, PARAM_DASH_SPEED));
+	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("jump_initial_y"), 0, PARAM_JUMP_INITIAL_Y));
+	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("jump_y"), 0, PARAM_JUMP_Y));
+	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("mini_jump_y"), 0, PARAM_MINI_JUMP_Y));
+	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("jump_aerial_y"), 0, PARAM_JUMP_AERIAL_Y));
+	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("jump_speed_x"), 0, PARAM_JUMP_SPEED_X));
+	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("jump_speed_x_mul"), 0, PARAM_JUMP_SPEED_X_MUL));
+	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("jump_speed_x_max"), 0, PARAM_JUMP_SPEED_X_MAX));
+	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("jump_aerial_speed_x_mul"), 0, PARAM_JUMP_AERIAL_SPEED_X_MUL));
+	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("air_speed_y_stable"), 0, PARAM_AIR_SPEED_Y_STABLE));
+	param_config::update_float_2(*FIGHTER_KIND_ZELDA, marked_slots.clone(), (hash40("dive_speed_y"), 0, PARAM_DIVE_SPEED_Y));
 
     if lowest_color == -1 {
         return;
@@ -318,6 +315,7 @@ mod grounded;
 mod smashes;
 mod specials;
 mod throws;
+mod variables;
 
 #[skyline::main(name = "phosphora_moveset")]
 pub fn main() {

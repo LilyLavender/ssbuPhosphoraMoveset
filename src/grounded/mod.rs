@@ -9,17 +9,18 @@ unsafe extern "C" fn zelda_attack11_main(fighter: &mut L2CFighterCommon) -> L2CV
         return smashline::original_status(Main, fighter, *FIGHTER_STATUS_KIND_ATTACK)(fighter);
     }
 	let boma = fighter.module_accessor;
-	if fighter.global_table[STATUS_FRAME].get_f32() >= 7.0 {
+    let status_frame = fighter.global_table[STATUS_FRAME].get_f32();
+	if status_frame >= ATTACK_11_AERIAL_FRAME {
         let stick_x = ControlModule::get_stick_x(boma);
         let stick_y = ControlModule::get_stick_y(boma);
         let facing_left = PostureModule::lr(boma) < 0.0;
-        let attack_air_kind = if stick_y > 0.707 {
+        let attack_air_kind = if stick_y > STICK_THRESHOLD {
             *FIGHTER_COMMAND_ATTACK_AIR_KIND_HI
-        } else if stick_y < -0.707 {
+        } else if stick_y < -STICK_THRESHOLD {
             *FIGHTER_COMMAND_ATTACK_AIR_KIND_LW
-        } else if (facing_left && stick_x < -0.707) || (!facing_left && stick_x > 0.707) {
+        } else if (facing_left && stick_x < -STICK_THRESHOLD) || (!facing_left && stick_x > STICK_THRESHOLD) {
             *FIGHTER_COMMAND_ATTACK_AIR_KIND_F
-        } else if (facing_left && stick_x > 0.707) || (!facing_left && stick_x < -0.707) {
+        } else if (facing_left && stick_x > STICK_THRESHOLD) || (!facing_left && stick_x < -STICK_THRESHOLD) {
             *FIGHTER_COMMAND_ATTACK_AIR_KIND_B
         } else {
             *FIGHTER_COMMAND_ATTACK_AIR_KIND_N

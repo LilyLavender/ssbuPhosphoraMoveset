@@ -1,6 +1,7 @@
 use super::*;
 
 unsafe extern "C" fn zelda_dein_move_exec(weapon: &mut L2CWeaponCommon) -> L2CValue {
+	// Decs
 	let w_boma = weapon.module_accessor;
 	let owner_id = WorkModule::get_int(w_boma, *WEAPON_INSTANCE_WORK_ID_INT_LINK_OWNER);
 	let o_boma = &mut *sv_battle_object::module_accessor(owner_id as u32);
@@ -8,8 +9,10 @@ unsafe extern "C" fn zelda_dein_move_exec(weapon: &mut L2CWeaponCommon) -> L2CVa
 		return smashline::original_status(Exec, weapon, *WEAPON_ZELDA_DEIN_STATUS_KIND_MOVE)(weapon);
     }
 	let d_boma = get_boma_of_closest_player((*(w_boma)).battle_object_id as usize);
-	// Do nothing if projectile is reflected
+	
+	// If reflected, ret
 	if WorkModule::is_flag(w_boma, *WEAPON_ZELDA_DEIN_STATUS_WORK_FLAG_REFLECT) { return 0.into(); }
+	
 	// Get projectile info
 	let homing_frame = WorkModule::get_float(w_boma, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_HOMING_FRAME);
 	let speed_limit = WorkModule::get_float(w_boma, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_SPEED_LIMIT);
@@ -26,6 +29,7 @@ unsafe extern "C" fn zelda_dein_move_exec(weapon: &mut L2CWeaponCommon) -> L2CVa
 	let mut speed_x = speed_start_x;
 	let mut speed_y = speed_start_y;
 	
+	// Move straight or home
 	if homing_frame <= status_frame || d_boma.is_null() { // Normal movement
 		// Calculate direction
 		let dir_x = if speed_start != 0.0 { speed_x / speed_start } else { 0.0 };
@@ -131,34 +135,36 @@ unsafe extern "C" fn zelda_dein_move_main(weapon: &mut L2CWeaponCommon) -> L2CVa
 	let dein_type = WorkModule::get_int(o_boma, FIGHTER_ZELDA_INSTANCE_WORK_ID_INT_DEIN_TYPE); // This code takes the dein_type from phosphora and applies it to the projectile. Do not change
 	let facing = PostureModule::lr(w_boma);
 	if dein_type == DEIN_TYPE_DIFFUSION {
-		WorkModule::set_float(w_boma, 60.0, *WEAPON_ZELDA_DEIN_STATUS_WORK_FLOAT_LIFE);
-		WorkModule::set_float(w_boma, -1.0, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_HOMING_FRAME);
-		WorkModule::set_float(w_boma, 2.2, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_SPEED_LIMIT);
-		WorkModule::set_float(w_boma, 0.1, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_ACCEL);
-		let mut speed_x = 1.0;
+		// Calc speed from stick angle
+		let mut speed_x = DEIN_DIFFUSION_INIT_SPEED_X;
 		let mut speed_y = 0.0;
 		let stick_y = ControlModule::get_stick_y(o_boma);
-		if stick_y > 0.5 {
-			speed_x = 0.866;
-			speed_y = 0.5;
-		} else if stick_y < -0.5 {
-			speed_x = 0.866;
-			speed_y = -0.5;
+		if stick_y > DEIN_DIFFUSION_STICK_Y_THRESHOLD {
+			speed_x = DEIN_DIFFUSION_INIT_SPEED_X_ANGLED;
+			speed_y = DEIN_DIFFUSION_INIT_SPEED_Y_ANGLED;
+		} else if stick_y < -DEIN_DIFFUSION_STICK_Y_THRESHOLD {
+			speed_x = DEIN_DIFFUSION_INIT_SPEED_X_ANGLED;
+			speed_y = -DEIN_DIFFUSION_INIT_SPEED_Y_ANGLED;
 		}
+
+		WorkModule::set_float(w_boma, DEIN_DIFFUSION_LIFE, *WEAPON_ZELDA_DEIN_STATUS_WORK_FLOAT_LIFE);
+		WorkModule::set_float(w_boma, DEIN_DIFFUSION_HOMING_FRAME, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_HOMING_FRAME);
+		WorkModule::set_float(w_boma, DEIN_DIFFUSION_SPEED_LIMIT, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_SPEED_LIMIT);
+		WorkModule::set_float(w_boma, DEIN_DIFFUSION_ACCEL, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_ACCEL);
 		WorkModule::set_float(w_boma, speed_x * facing, WEAPON_ZELDA_DEIN_STATUS_WORK_ID_INIT_SPEED_X);
 		WorkModule::set_float(w_boma, speed_y, WEAPON_ZELDA_DEIN_STATUS_WORK_ID_INIT_SPEED_Y);
 	} else if dein_type == DEIN_TYPE_SPEAD {
-		WorkModule::set_float(w_boma, 50.0, *WEAPON_ZELDA_DEIN_STATUS_WORK_FLOAT_LIFE);
-		WorkModule::set_float(w_boma, 2.0, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_HOMING_FRAME);
-		WorkModule::set_float(w_boma, 3.6, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_SPEED_LIMIT);
+		WorkModule::set_float(w_boma, DEIN_SPEAD_LIFE, *WEAPON_ZELDA_DEIN_STATUS_WORK_FLOAT_LIFE);
+		WorkModule::set_float(w_boma, DEIN_SPEAD_HOMING_FRAME, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_HOMING_FRAME);
+		WorkModule::set_float(w_boma, DEIN_SPEAD_SPEED_LIMIT, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_SPEED_LIMIT);
 		WorkModule::set_float(w_boma, 0.0, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_ACCEL);
-		WorkModule::set_float(w_boma, 3.6 * facing, WEAPON_ZELDA_DEIN_STATUS_WORK_ID_INIT_SPEED_X);
+		WorkModule::set_float(w_boma, DEIN_SPEAD_INIT_SPEED_X * facing, WEAPON_ZELDA_DEIN_STATUS_WORK_ID_INIT_SPEED_X);
 		WorkModule::set_float(w_boma, 0.0, WEAPON_ZELDA_DEIN_STATUS_WORK_ID_INIT_SPEED_Y);
 	} else if dein_type == DEIN_TYPE_BIG {
-		WorkModule::set_float(w_boma, 180.0, *WEAPON_ZELDA_DEIN_STATUS_WORK_FLOAT_LIFE);
-		WorkModule::set_float(w_boma, 30.0, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_HOMING_FRAME);
-		WorkModule::set_float(w_boma, 3.6, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_SPEED_LIMIT);
-		WorkModule::set_float(w_boma, 0.033, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_ACCEL);
+		WorkModule::set_float(w_boma, DEIN_BIG_LIFE, *WEAPON_ZELDA_DEIN_STATUS_WORK_FLOAT_LIFE);
+		WorkModule::set_float(w_boma, DEIN_BIG_HOMING_FRAME, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_HOMING_FRAME);
+		WorkModule::set_float(w_boma, DEIN_BIG_SPEED_LIMIT, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_SPEED_LIMIT);
+		WorkModule::set_float(w_boma, DEIN_BIG_ACCEL, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_ACCEL);
 		WorkModule::set_float(w_boma, 0.0, WEAPON_ZELDA_DEIN_STATUS_WORK_ID_INIT_SPEED_X);
 		WorkModule::set_float(w_boma, 0.0, WEAPON_ZELDA_DEIN_STATUS_WORK_ID_INIT_SPEED_Y);
 	}
