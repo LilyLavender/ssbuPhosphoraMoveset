@@ -1,16 +1,16 @@
 use super::*;
 
 unsafe extern "C" fn zelda_game_attack11(_agent: &mut L2CAgentBase) {
-	
+
 }
 
 unsafe extern "C" fn zelda_attack11_main(fighter: &mut L2CFighterCommon) -> L2CValue {
     if !is_phosphora(fighter.module_accessor) {
         return smashline::original_status(Main, fighter, *FIGHTER_STATUS_KIND_ATTACK)(fighter);
     }
-	let boma = fighter.module_accessor;
+    let boma = fighter.module_accessor;
     let status_frame = fighter.global_table[STATUS_FRAME].get_f32();
-	if status_frame >= ATTACK_11_AERIAL_FRAME {
+    if status_frame >= ATTACK_11_AERIAL_FRAME {
         let stick_x = ControlModule::get_stick_x(boma);
         let stick_y = ControlModule::get_stick_y(boma);
         let facing_left = PostureModule::lr(boma) < 0.0;
@@ -28,8 +28,8 @@ unsafe extern "C" fn zelda_attack11_main(fighter: &mut L2CFighterCommon) -> L2CV
         ControlModule::set_attack_air_kind(boma, attack_air_kind);
         fighter.change_status(FIGHTER_STATUS_KIND_ATTACK_AIR.into(), true.into());
     }
-	return 0.into();
-	//fighter.status_Attack_Main();
+    return 0.into();
+    //fighter.status_Attack_Main();
 }
 
 unsafe extern "C" fn zelda_effect_attack11(_agent: &mut L2CAgentBase) {
@@ -150,15 +150,15 @@ unsafe extern "C" fn zelda_effect_attackdash(agent: &mut L2CAgentBase) {
 pub fn install() {
     Agent::new("zelda")
         .game_acmd("game_attack11_phosphora", zelda_game_attack11, Default)
-		.effect_acmd("effect_attack11_phosphora", zelda_effect_attack11, Default)
+        .effect_acmd("effect_attack11_phosphora", zelda_effect_attack11, Default)
         .status(Main, *FIGHTER_STATUS_KIND_ATTACK, zelda_attack11_main)
-		.game_acmd("game_attacks3hi_phosphora", zelda_game_attacks3hi, Default)
-		.effect_acmd("effect_attacks3hi_phosphora", zelda_effect_attacks3hi, Default)
-		.game_acmd("game_attacks3lw_phosphora", zelda_game_attacks3lw, Default)
-		.effect_acmd("effect_attacks3lw_phosphora", zelda_effect_attacks3lw, Default)
-		.game_acmd("game_attacklw3_phosphora", zelda_game_attacklw3, Default)
-		.effect_acmd("effect_attacklw3_phosphora", zelda_effect_attacklw3, Default)
-		.game_acmd("game_attackdash_phosphora", zelda_game_attackdash, Default)
-		.effect_acmd("effect_attackdash_phosphora", zelda_effect_attackdash, Default)
+        .game_acmd("game_attacks3hi_phosphora", zelda_game_attacks3hi, Default)
+        .effect_acmd("effect_attacks3hi_phosphora", zelda_effect_attacks3hi, Default)
+        .game_acmd("game_attacks3lw_phosphora", zelda_game_attacks3lw, Default)
+        .effect_acmd("effect_attacks3lw_phosphora", zelda_effect_attacks3lw, Default)
+        .game_acmd("game_attacklw3_phosphora", zelda_game_attacklw3, Default)
+        .effect_acmd("effect_attacklw3_phosphora", zelda_effect_attacklw3, Default)
+        .game_acmd("game_attackdash_phosphora", zelda_game_attackdash, Default)
+        .effect_acmd("effect_attackdash_phosphora", zelda_effect_attackdash, Default)
         .install();
 }

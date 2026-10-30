@@ -84,7 +84,7 @@ unsafe extern "C" fn zelda_effect_specialhi(agent: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-	Agent::new("zelda")
+    Agent::new("zelda")
         // hi start
         .game_acmd("game_specialhistart_phosphora", zelda_game_specialhistart, Default)
         .effect_acmd("effect_specialhistart_phosphora", zelda_effect_specialhistart, Default)
