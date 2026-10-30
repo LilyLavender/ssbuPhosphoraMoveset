@@ -198,14 +198,15 @@ unsafe extern "C" fn zelda_effect_attackairlw(agent: &mut L2CAgentBase) {
 
 pub fn install() {
     Agent::new("zelda")
-        .game_acmd("game_attackairn_phosphora", zelda_game_attackairn, Default)
-        .game_acmd("game_attackairf_phosphora", zelda_game_attackairf, Default)
-        .effect_acmd("effect_attackairf_phosphora", zelda_effect_attackairf, Default)
-        .game_acmd("game_attackairb_phosphora", zelda_game_attackairb, Default)
-        .effect_acmd("effect_attackairb_phosphora", zelda_effect_attackairb, Default)
-        .game_acmd("game_attackairhi_phosphora", zelda_game_attackairhi, Default)
-        .effect_acmd("effect_attackairhi_phosphora", zelda_effect_attackairhi, Default)
-        .game_acmd("game_attackairlw_phosphora", zelda_game_attackairlw, Default)
-        .effect_acmd("effect_attackairlw_phosphora", zelda_effect_attackairlw, Default)
+        .set_costume(marked_costumes())
+        .game_acmd("game_attackairn", zelda_game_attackairn, Default)
+        .game_acmd("game_attackairf", zelda_game_attackairf, Default)
+        .effect_acmd("effect_attackairf", zelda_effect_attackairf, Default)
+        .game_acmd("game_attackairb", zelda_game_attackairb, Default)
+        .effect_acmd("effect_attackairb", zelda_effect_attackairb, Default)
+        .game_acmd("game_attackairhi", zelda_game_attackairhi, Default)
+        .effect_acmd("effect_attackairhi", zelda_effect_attackairhi, Default)
+        .game_acmd("game_attackairlw", zelda_game_attackairlw, Default)
+        .effect_acmd("effect_attackairlw", zelda_effect_attackairlw, Default)
         .install();
 }

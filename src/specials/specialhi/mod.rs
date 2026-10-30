@@ -85,15 +85,16 @@ unsafe extern "C" fn zelda_effect_specialhi(agent: &mut L2CAgentBase) {
 
 pub fn install() {
     Agent::new("zelda")
+        .set_costume(marked_costumes())
         // hi start
-        .game_acmd("game_specialhistart_phosphora", zelda_game_specialhistart, Default)
-        .effect_acmd("effect_specialhistart_phosphora", zelda_effect_specialhistart, Default)
-        .game_acmd("game_specialairhistart_phosphora", zelda_game_specialairhistart, Default)
-        .effect_acmd("effect_specialairhistart_phosphora", zelda_effect_specialhistart, Default)
+        .game_acmd("game_specialhistart", zelda_game_specialhistart, Default)
+        .effect_acmd("effect_specialhistart", zelda_effect_specialhistart, Default)
+        .game_acmd("game_specialairhistart", zelda_game_specialairhistart, Default)
+        .effect_acmd("effect_specialairhistart", zelda_effect_specialhistart, Default)
         // hi
-        .game_acmd("game_specialhi_phosphora", zelda_game_specialhi, Default)
-        .effect_acmd("effect_specialhi_phosphora", zelda_effect_specialhi, Default)
-        .game_acmd("game_specialairhi_phosphora", zelda_game_specialairhi, Default)
-        .effect_acmd("effect_specialairhi_phosphora", zelda_effect_specialhi, Default)
+        .game_acmd("game_specialhi", zelda_game_specialhi, Default)
+        .effect_acmd("effect_specialhi", zelda_effect_specialhi, Default)
+        .game_acmd("game_specialairhi", zelda_game_specialairhi, Default)
+        .effect_acmd("effect_specialairhi", zelda_effect_specialhi, Default)
         .install();
 }

@@ -1,9 +1,6 @@
 use super::*;
 
 unsafe extern "C" fn zelda_specialn_main(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if !is_phosphora(fighter.module_accessor) {
-        return smashline::original_status(Main, fighter, *FIGHTER_STATUS_KIND_SPECIAL_N)(fighter);
-    }
     PostureModule::set_stick_lr(fighter.module_accessor, 0.0);
     PostureModule::update_rot_y_lr(fighter.module_accessor);
     fighter.sub_shift_status_main(L2CValue::Ptr(zelda_specialn_main_loop as *const () as _))
@@ -56,9 +53,6 @@ unsafe extern "C" fn zelda_specialn_main_loop(fighter: &mut L2CFighterCommon) ->
 }
 
 unsafe extern "C" fn zelda_specialn_pre(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if !is_phosphora(fighter.module_accessor) {
-        return smashline::original_status(Pre, fighter, *FIGHTER_STATUS_KIND_SPECIAL_N)(fighter);
-    }
     fighter.sub_status_pre_SpecialNCommon();
     StatusModule::init_settings(
         fighter.module_accessor, 
@@ -104,9 +98,10 @@ unsafe extern "C" fn zelda_game_specialn(agent: &mut L2CAgentBase) {
 
 pub fn install() {
     Agent::new("zelda")
+        .set_costume(marked_costumes())
         .status(Main, *FIGHTER_STATUS_KIND_SPECIAL_N, zelda_specialn_main)
         .status(Pre, *FIGHTER_STATUS_KIND_SPECIAL_N, zelda_specialn_pre)
-        .game_acmd("game_specialn_phosphora", zelda_game_specialn, Default)
-        .game_acmd("game_specialairn_phosphora", zelda_game_specialn, Default)
+        .game_acmd("game_specialn", zelda_game_specialn, Default)
+        .game_acmd("game_specialairn", zelda_game_specialn, Default)
         .install();
 }

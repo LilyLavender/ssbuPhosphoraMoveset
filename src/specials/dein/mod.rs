@@ -3,11 +3,6 @@ use super::*;
 unsafe extern "C" fn zelda_dein_move_exec(weapon: &mut L2CWeaponCommon) -> L2CValue {
     // Decs
     let w_boma = weapon.module_accessor;
-    let owner_id = WorkModule::get_int(w_boma, *WEAPON_INSTANCE_WORK_ID_INT_LINK_OWNER);
-    let o_boma = &mut *sv_battle_object::module_accessor(owner_id as u32);
-    if !is_phosphora(o_boma) {
-        return smashline::original_status(Exec, weapon, *WEAPON_ZELDA_DEIN_STATUS_KIND_MOVE)(weapon);
-    }
     let d_boma = get_boma_of_closest_player((*(w_boma)).battle_object_id as usize);
 
     // If reflected, ret
@@ -125,9 +120,6 @@ unsafe extern "C" fn get_boma_of_closest_player(actor_id: usize) -> *mut smash::
 unsafe extern "C" fn zelda_dein_move_main(weapon: &mut L2CWeaponCommon) -> L2CValue {
     let w_boma = weapon.module_accessor;
     let o_boma = &mut *sv_battle_object::module_accessor((WorkModule::get_int(w_boma, *WEAPON_INSTANCE_WORK_ID_INT_LINK_OWNER)) as u32);
-    if !is_phosphora(o_boma) {
-        return smashline::original_status(Main, weapon, *WEAPON_ZELDA_DEIN_STATUS_KIND_MOVE)(weapon);
-    }
     let dein_type = WorkModule::get_int(o_boma, FIGHTER_ZELDA_INSTANCE_WORK_ID_INT_DEIN_TYPE); // This code takes the dein_type from phosphora and applies it to the projectile. Do not change
     let facing = PostureModule::lr(w_boma);
     if dein_type == DEIN_TYPE_DIFFUSION {
@@ -223,11 +215,6 @@ unsafe extern "C" fn zelda_dein_s_sound_move(_agent: &mut L2CAgentBase) {
 }
 
 unsafe extern "C" fn zelda_dein_move_pre(weapon: &mut L2CWeaponCommon) -> L2CValue {
-    let owner_id = WorkModule::get_int(weapon.module_accessor, *WEAPON_INSTANCE_WORK_ID_INT_LINK_OWNER);
-    let o_boma = &mut *sv_battle_object::module_accessor(owner_id as u32);
-    if !is_phosphora(o_boma) {
-        return smashline::original_status(Pre, weapon, *WEAPON_ZELDA_DEIN_STATUS_KIND_MOVE)(weapon);
-    }
     StatusModule::init_settings(
         weapon.module_accessor, 
         smash::app::SituationKind(*SITUATION_KIND_AIR), 
@@ -245,15 +232,17 @@ unsafe extern "C" fn zelda_dein_move_pre(weapon: &mut L2CWeaponCommon) -> L2CVal
 
 pub fn install() {
     Agent::new("zelda_dein")
+        .set_costume(marked_costumes())
         .status(Exec, *WEAPON_ZELDA_DEIN_STATUS_KIND_MOVE, zelda_dein_move_exec)
         .status(Main, *WEAPON_ZELDA_DEIN_STATUS_KIND_MOVE, zelda_dein_move_main)
         .status(Pre, *WEAPON_ZELDA_DEIN_STATUS_KIND_MOVE, zelda_dein_move_pre)
-        .game_acmd("game_move_phosphora", zelda_dein_game_move, Default)
-        .effect_acmd("effect_move_phosphora", zelda_dein_effect_move, Default)
+        .game_acmd("game_move", zelda_dein_game_move, Default)
+        .effect_acmd("effect_move", zelda_dein_effect_move, Default)
         .install();
     Agent::new("zelda_dein_s")
-        .game_acmd("game_move_phosphora", zelda_dein_s_game_move, Default)
-        .effect_acmd("effect_move_phosphora", zelda_dein_s_effect_move, Default)
-        .sound_acmd("sound_move_phosphora", zelda_dein_s_sound_move, Default)
+        .set_costume(marked_costumes())
+        .game_acmd("game_move", zelda_dein_s_game_move, Default)
+        .effect_acmd("effect_move", zelda_dein_s_effect_move, Default)
+        .sound_acmd("sound_move", zelda_dein_s_sound_move, Default)
         .install();
 }

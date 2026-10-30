@@ -19,9 +19,6 @@ unsafe extern "C" fn zelda_game_specialsend(_agent: &mut L2CAgentBase) {
 }
 
 unsafe extern "C" fn zelda_specials_main(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if !is_phosphora(fighter.module_accessor) {
-        return smashline::original_status(Main, fighter, *FIGHTER_STATUS_KIND_SPECIAL_S)(fighter);
-    }
     PostureModule::set_stick_lr(fighter.module_accessor, 0.0);
     PostureModule::update_rot_y_lr(fighter.module_accessor);
     fighter.sub_shift_status_main(L2CValue::Ptr(zelda_specials_main_loop as *const () as _))
@@ -74,9 +71,6 @@ unsafe extern "C" fn zelda_specials_main_loop(fighter: &mut L2CFighterCommon) ->
 }
 
 unsafe extern "C" fn zelda_specials_pre(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if !is_phosphora(fighter.module_accessor) {
-        return smashline::original_status(Pre, fighter, *FIGHTER_STATUS_KIND_SPECIAL_S)(fighter);
-    }
     StatusModule::init_settings(
         fighter.module_accessor, 
         smash::app::SituationKind(*SITUATION_KIND_NONE),  
@@ -106,10 +100,11 @@ unsafe extern "C" fn zelda_specials_pre(fighter: &mut L2CFighterCommon) -> L2CVa
 
 pub fn install() {
     Agent::new("zelda")
-        .game_acmd("game_specialsstart_phosphora", zelda_game_specialsstart, Default)
-        .game_acmd("game_specialairsstart_phosphora", zelda_game_specialsstart, Default)
-        .game_acmd("game_specialsend_phosphora", zelda_game_specialsend, Default)
-        .game_acmd("game_specialairsend_phosphora", zelda_game_specialsend, Default)
+        .set_costume(marked_costumes())
+        .game_acmd("game_specialsstart", zelda_game_specialsstart, Default)
+        .game_acmd("game_specialairsstart", zelda_game_specialsstart, Default)
+        .game_acmd("game_specialsend", zelda_game_specialsend, Default)
+        .game_acmd("game_specialairsend", zelda_game_specialsend, Default)
         .status(Main, *FIGHTER_STATUS_KIND_SPECIAL_S, zelda_specials_main)
         .status(Pre, *FIGHTER_STATUS_KIND_SPECIAL_S, zelda_specials_pre)
         .install();

@@ -302,11 +302,28 @@ extern "C" fn mods_mounted(_ev: arcropolis_api::Event) {
         spirits_eye_visible: the_csk_collection_api::BoolType::Optional(Some(true)), 
         ..std::default::Default::default()
     });
+
+    aerials::install();
+    frame::install();
+    grounded::install();
+    smashes::install();
+    specials::install();
+    throws::install();
 }
 
 pub unsafe fn is_phosphora(boma: *mut BattleObjectModuleAccessor) -> bool {
     let color = WorkModule::get_int(boma, *FIGHTER_INSTANCE_WORK_ID_INT_COLOR);
     crate::MARKED_COLORS[color as usize]
+}
+
+pub fn marked_costumes() -> Vec<usize> {
+    let mut slots = Vec::new();
+    for i in 0..256 {
+        if unsafe { MARKED_COLORS[i] } {
+            slots.push(i);
+        }
+    }
+    slots
 }
 
 mod aerials;
@@ -332,11 +349,4 @@ pub fn main() {
         }
         arcrop_register_event_callback(arcropolis_api::Event::ModFilesystemMounted, mods_mounted);
     }
-
-    aerials::install();
-    frame::install();
-    grounded::install();
-    smashes::install();
-    specials::install();
-    throws::install();
 }

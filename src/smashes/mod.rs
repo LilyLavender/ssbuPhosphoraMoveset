@@ -137,13 +137,14 @@ unsafe extern "C" fn zelda_effect_attacklw4charge(agent: &mut L2CAgentBase) {
 
 pub fn install() {
     Agent::new("zelda")
-        .game_acmd("game_attacks4_phosphora", zelda_game_attacks4, Default)
-        .effect_acmd("effect_attacks4_phosphora", zelda_effect_attacks4, Default)
-        .game_acmd("game_attackhi4_phosphora", zelda_game_attackhi4, Default)
-        .effect_acmd("effect_attackhi4_phosphora", zelda_effect_attackhi4, Default)
-        .effect_acmd("effect_attackhi4charge_phosphora", zelda_effect_attackhi4charge, Default)
-        .game_acmd("game_attacklw4_phosphora", zelda_game_attacklw4, Default)
-        .effect_acmd("effect_attacklw4_phosphora", zelda_effect_attacklw4, Default)
-        .effect_acmd("effect_attacklw4charge_phosphora", zelda_effect_attacklw4charge, Default)
+        .set_costume(marked_costumes())
+        .game_acmd("game_attacks4", zelda_game_attacks4, Default)
+        .effect_acmd("effect_attacks4", zelda_effect_attacks4, Default)
+        .game_acmd("game_attackhi4", zelda_game_attackhi4, Default)
+        .effect_acmd("effect_attackhi4", zelda_effect_attackhi4, Default)
+        .effect_acmd("effect_attackhi4charge", zelda_effect_attackhi4charge, Default)
+        .game_acmd("game_attacklw4", zelda_game_attacklw4, Default)
+        .effect_acmd("effect_attacklw4", zelda_effect_attacklw4, Default)
+        .effect_acmd("effect_attacklw4charge", zelda_effect_attacklw4charge, Default)
         .install();
 }
