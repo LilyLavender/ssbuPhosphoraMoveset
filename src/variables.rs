@@ -15,12 +15,10 @@ pub const ATTACK_AIR_HI_ADD_SPEED_Y: f32 = 1.2;         // Uair added speed y
 pub const ATTACK_AIR_LW_ADD_SPEED_Y: f32 = 1.0;         // Dair added speed y
 
 // Dein
-pub const SPECIAL_N_COOLDOWN: i32 = 300;
-pub const SPECIAL_S_COOLDOWN: i32 = 400;
-pub const SPECIAL_LW_COOLDOWN: i32 = 600;
 pub const DEIN_TYPE_DIFFUSION: i32 = 0;     // Neutral special: straight, accelerating, no homing
-pub const DEIN_TYPE_SPEAD: i32 = 1;         // Side special: fast, aimed at the nearest fighter on launch
 pub const DEIN_TYPE_BIG: i32 = 2;           // Down special: starts from rest, homes for a bit, long-lived
+pub const DEIN_ASSIST_AIM_Y: f32 = 6.0;     // Height above an assist or pokemon to aim at
+pub const DEIN_BOSS_AIM_Y: f32 = 15.0;      // Height above a boss to aim at
 
 // Dein (diffusion)
 pub const DEIN_DIFFUSION_LIFE: f32 = 60.0;                  // Life
@@ -31,12 +29,6 @@ pub const DEIN_DIFFUSION_INIT_SPEED_X: f32 = 1.0;           // Launch x speed wh
 pub const DEIN_DIFFUSION_INIT_SPEED_X_ANGLED: f32 = 0.866;  // Launch x speed when angled (cos 30°)
 pub const DEIN_DIFFUSION_INIT_SPEED_Y_ANGLED: f32 = 0.5;    // Launch y speed when angled (sin 30°)
 pub const DEIN_DIFFUSION_STICK_Y_THRESHOLD: f32 = 0.5;      // Stick y tilt needed to angle the shot up or down
-
-// Dein (spead)
-pub const DEIN_SPEAD_LIFE: f32 = 50.0;                      // Life
-pub const DEIN_SPEAD_HOMING_FRAME: f32 = 2.0;               // Frames to home for
-pub const DEIN_SPEAD_SPEED_LIMIT: f32 = 3.6;                // Max speed
-pub const DEIN_SPEAD_INIT_SPEED_X: f32 = 3.6;               // Speed
 
 // Dein (big)
 pub const DEIN_BIG_LIFE: f32 = 180.0;                       // Life

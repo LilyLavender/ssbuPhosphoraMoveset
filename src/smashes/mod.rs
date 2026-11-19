@@ -37,12 +37,14 @@ unsafe extern "C" fn zelda_game_attackhi4(agent: &mut L2CAgentBase) {
         WorkModule::on_flag(agent.module_accessor, *FIGHTER_STATUS_ATTACK_FLAG_START_SMASH_HOLD);
     }
     frame(agent.lua_state_agent, 8.0);
-    if ControlModule::get_stick_y(agent.module_accessor) > STICK_THRESHOLD {
-        WorkModule::on_flag(agent.module_accessor, FIGHTER_ZELDA_INSTANCE_WORK_ID_FLAG_ATTACK_HI_4_CANCEL);
-        PostureModule::add_pos_2d(agent.module_accessor, &Vector2f{ x: 0.0, y: ATTACK_HI4_CANCEL_POS_Y });
-        KineticModule::add_speed(agent.module_accessor, &Vector3f{ x: 0.0, y: ATTACK_HI4_CANCEL_ADD_SPEED_Y, z: 0.0 });
-        ControlModule::set_attack_air_kind(agent.module_accessor, *FIGHTER_COMMAND_ATTACK_AIR_KIND_HI);
-        StatusModule::change_status_request_from_script(agent.module_accessor, *FIGHTER_STATUS_KIND_ATTACK_AIR, true);
+    if macros::is_excute(agent) {
+        if ControlModule::get_stick_y(agent.module_accessor) > STICK_THRESHOLD {
+            WorkModule::on_flag(agent.module_accessor, FIGHTER_ZELDA_INSTANCE_WORK_ID_FLAG_ATTACK_HI_4_CANCEL);
+            PostureModule::add_pos_2d(agent.module_accessor, &Vector2f{ x: 0.0, y: ATTACK_HI4_CANCEL_POS_Y });
+            KineticModule::add_speed(agent.module_accessor, &Vector3f{ x: 0.0, y: ATTACK_HI4_CANCEL_ADD_SPEED_Y, z: 0.0 });
+            ControlModule::set_attack_air_kind(agent.module_accessor, *FIGHTER_COMMAND_ATTACK_AIR_KIND_HI);
+            StatusModule::change_status_request_from_script(agent.module_accessor, *FIGHTER_STATUS_KIND_ATTACK_AIR, true);
+        }
     }
     frame(agent.lua_state_agent, 13.0);
     if macros::is_excute(agent) {

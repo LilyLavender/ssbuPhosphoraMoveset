@@ -3,7 +3,6 @@ use super::*;
 unsafe extern "C" fn zelda_dein_move_exec(weapon: &mut L2CWeaponCommon) -> L2CValue {
     // Decs
     let w_boma = weapon.module_accessor;
-    let d_boma = get_boma_of_closest_player((*(w_boma)).battle_object_id as usize);
 
     // If reflected, ret
     if WorkModule::is_flag(w_boma, *WEAPON_ZELDA_DEIN_STATUS_WORK_FLAG_REFLECT) { return 0.into(); }
@@ -25,9 +24,23 @@ unsafe extern "C" fn zelda_dein_move_exec(weapon: &mut L2CWeaponCommon) -> L2CVa
     let mut speed_y = speed_start_y;
 
     // Move straight or home
-    if homing_frame <= status_frame || d_boma.is_null() { // Normal movement
+    let target = if status_frame < homing_frame { find_dein_target(w_boma) } else { None };
+    if let Some((dx, dy)) = target {
+        // Homing movement
+
+        // Compute x and y components to be added to new speed
+        let c = (dx * dx + dy * dy).sqrt().max(0.001);
+        let accel_x = if accel != 0.0 { dx / c * accel } else { dx / c };
+        let accel_y = if accel != 0.0 { dy / c * accel } else { dy / c };
+
+        // Add acceleration to current speeds
+        speed_x = if accel != 0.0 { speed_x + accel_x } else { speed_start * accel_x };
+        speed_y = if accel != 0.0 { speed_y + accel_y } else { speed_start * accel_y };
+    } else {
+        // Straight movement
+
         // Calculate direction
-        let dir_x = if speed_start != 0.0 { speed_x / speed_start } else { 0.0 };
+        let dir_x = if speed_start != 0.0 { speed_x / speed_start } else { PostureModule::lr(w_boma) };
         let dir_y = if speed_start != 0.0 { speed_y / speed_start } else { 0.0 };
 
         // Calculate componential acceleration
@@ -37,21 +50,6 @@ unsafe extern "C" fn zelda_dein_move_exec(weapon: &mut L2CWeaponCommon) -> L2CVa
         // Add acceleration to current speeds
         speed_x = speed_x + accel_x;
         speed_y = speed_y + accel_y;
-    } else { // Homing movement
-        // Get positions
-        let w_pos_x = PostureModule::pos_x(w_boma);
-        let w_pos_y = PostureModule::pos_y(w_boma);
-        let d_pos_x = PostureModule::pos_x(d_boma);
-        let d_pox_y = PostureModule::pos_y(d_boma) + (WorkModule::get_param_float(d_boma, hash40("height"), 0) / 2.0);
-
-        // Compute x and y components to be added to new speed
-        let c = ((w_pos_x - d_pos_x).powf(2.0) + (w_pos_y - d_pox_y).powf(2.0)).powf(0.5);
-        let accel_x = if accel != 0.0 { (d_pos_x - w_pos_x) / c * accel } else { (d_pos_x - w_pos_x) / c };
-        let accel_y = if accel != 0.0 { (d_pox_y - w_pos_y) / c * accel } else { (d_pox_y - w_pos_y) / c };
-
-        // Add acceleration to current speeds
-        speed_x = if accel != 0.0 { speed_x + accel_x } else { speed_start * accel_x };
-        speed_y = if accel != 0.0 { speed_y + accel_y } else { speed_start * accel_y };
     }
 
     // Limit speed
@@ -66,55 +64,212 @@ unsafe extern "C" fn zelda_dein_move_exec(weapon: &mut L2CWeaponCommon) -> L2CVa
     return 0.into();
 }
 
-// Helper function to get the boma of the player closest to the player with the id passed in
-unsafe extern "C" fn get_boma_of_closest_player(actor_id: usize) -> *mut smash::app::BattleObjectModuleAccessor {
-    // Decs
-    #[derive(Debug)]
-    struct BomaData {
-        boma: *mut smash::app::BattleObjectModuleAccessor,
-        x_pos: f32,
-        y_pos: f32,
-        distance: f32,
+// Find target
+unsafe fn find_dein_target(boma: *mut BattleObjectModuleAccessor) -> Option<(f32, f32)> {
+    let owner_id = WorkModule::get_int(boma, *WEAPON_INSTANCE_WORK_ID_INT_LINK_OWNER) as u32;
+    let (x, y) = (PostureModule::pos_x(boma), PostureModule::pos_y(boma));
+    let mut best: Option<((f32, f32), f32)> = None;
+    for (t_boma, aim_y) in dein_candidates(owner_id) {
+        // Get distance
+        let dx = PostureModule::pos_x(t_boma) - x;
+        let dy = PostureModule::pos_y(t_boma) + aim_y - y;
+        let distance = (dx * dx + dy * dy).sqrt();
+
+        // ret closest
+        if best.map_or(true, |(_, best_distance)| distance < best_distance) {
+            best = Some(((dx, dy), distance));
+        }
     }
-    let fighter_num = lua_bind::FighterManager::total_fighter_num(singletons::FighterManager());
-    let mut bomas: Vec<BomaData> = Vec::with_capacity(fighter_num as usize);
+    best.map(|(offset, _)| offset)
+}
 
-    // Init
-    for i in 0..fighter_num {
-        let boma = sv_battle_object::module_accessor(Fighter::get_id_from_entry_id(i));
-        let x_pos = PostureModule::pos_x(boma);
-        let y_pos = PostureModule::pos_y(boma);
-        bomas.push(BomaData {
-            boma,
-            x_pos,
-            y_pos,
-            distance: -1.0,
-        });
-    }
-
-    // Get actor info
-    let actor_boma = sv_battle_object::module_accessor(actor_id as u32);
-    let actor_x = PostureModule::pos_x(actor_boma);
-    let actor_y = PostureModule::pos_y(actor_boma);
-
-    // Calculate distances
-    for (i, curr) in bomas.iter_mut().enumerate() {
-        if i == actor_id
-        || (utility::get_category(&mut *actor_boma) == *BATTLE_OBJECT_CATEGORY_WEAPON // Ignore actor's owner
-        && i == WorkModule::get_int(actor_boma, *WEAPON_INSTANCE_WORK_ID_INT_LINK_OWNER) as usize) { 
-            curr.distance = -1.0;
+// Rets everything dein can target & their aim_ys
+unsafe fn dein_candidates(owner_id: u32) -> Vec<(*mut BattleObjectModuleAccessor, f32)> {
+    let mut out = Vec::new();
+    for i in 0..lua_bind::FighterManager::total_fighter_num(singletons::FighterManager()) {
+        // Ignore owner and inactive
+        let id = Fighter::get_id_from_entry_id(i);
+        if id == owner_id || !sv_battle_object::is_active(id) {
             continue;
         }
-        curr.distance = ((curr.x_pos - actor_x).powi(2) + (curr.y_pos - actor_y).powi(2)).sqrt();
+
+        // Handle popo/nana
+        let f_boma = sv_battle_object::module_accessor(id);
+        out.push((f_boma, WorkModule::get_param_float(f_boma, hash40("height"), 0) / 2.0));
+        if smash::app::utility::get_kind(&mut *f_boma) == *FIGHTER_KIND_POPO {
+            let partner = WorkModule::get_int(f_boma, *FIGHTER_POPO_INSTANCE_WORK_ID_INT_PARTNER_OBJECT_ID) as u32;
+            if partner != 0 && sv_battle_object::is_active(partner) {
+                let p_boma = sv_battle_object::module_accessor(partner);
+                out.push((p_boma, WorkModule::get_param_float(p_boma, hash40("height"), 0) / 2.0));
+            }
+        }
     }
 
-    // Return closest
-    bomas
-        .iter()
-        .filter(|d| d.distance >= 0.0)
-        .min_by(|a, b| a.distance.partial_cmp(&b.distance).unwrap())
-        .map(|fighter| fighter.boma)
-        .unwrap()
+    // Get all items
+    let items = singletons::ItemManager();
+    for i in 0..lua_bind::ItemManager::get_num_of_active_item_all(items) {
+        let item = lua_bind::ItemManager::get_active_item(items, i) as *mut smash::app::Item;
+        if item.is_null() {
+            continue;
+        }
+        let i_boma = lua_bind::Item::item_module_accessor(item) as *mut BattleObjectModuleAccessor;
+
+        // Only if item has hurtboxes & not invincible
+        let damageable = HitModule::get_part_size(i_boma, 0) > 0 && HitModule::get_total_status(i_boma, 0) as i32 == *HIT_STATUS_NORMAL;
+        if !damageable {
+            continue;
+        }
+
+        // Add aim_y, only ret if exists
+        // Also works as a filter
+        if let Some(aim_y) = item_aim_y(smash::app::utility::get_kind(&mut *i_boma)) {
+            out.push((i_boma, aim_y));
+        }
+    }
+    out
+}
+
+// Rets aim_y for agent if exists
+fn item_aim_y(kind: i32) -> Option<f32> {
+    let assists_pokemon: [i32; 114] = [
+        *ITEM_KIND_ANDROSS,
+        *ITEM_KIND_GOROH,
+        *ITEM_KIND_WALUIGI,
+        *ITEM_KIND_STAFY,
+        *ITEM_KIND_DEVIL,
+        *ITEM_KIND_METROID,
+        *ITEM_KIND_HAMMERBROS,
+        *ITEM_KIND_JOE,
+        *ITEM_KIND_JEFF,
+        *ITEM_KIND_SHADOW,
+        *ITEM_KIND_WRIGHT,
+        *ITEM_KIND_LIN,
+        *ITEM_KIND_NINTENDOGS,
+        *ITEM_KIND_MIDNA,
+        *ITEM_KIND_MOTHERBRAIN,
+        *ITEM_KIND_ELEKA,
+        *ITEM_KIND_GHIRAHIM,
+        *ITEM_KIND_STARMAN,
+        *ITEM_KIND_SHERIFF,
+        *ITEM_KIND_SKULLKID,
+        *ITEM_KIND_ASHLEY,
+        *ITEM_KIND_WANWAN,
+        *ITEM_KIND_MONSTERS,
+        *ITEM_KIND_KAWASHIMA,
+        *ITEM_KIND_RIKI,
+        *ITEM_KIND_TVGAME,
+        *ITEM_KIND_SABLE,
+        *ITEM_KIND_TAKAMARU,
+        *ITEM_KIND_NIGHTMARE,
+        *ITEM_KIND_JIRO,
+        *ITEM_KIND_ROBIN,
+        *ITEM_KIND_CYBORG,
+        *ITEM_KIND_GUILE,
+        *ITEM_KIND_SHIOKARAZU,
+        *ITEM_KIND_KRYSTAL,
+        *ITEM_KIND_MOON,
+        *ITEM_KIND_ZERO,
+        *ITEM_KIND_ALUCARD,
+        *ITEM_KIND_AKIRA,
+        *ITEM_KIND_BOMBERMAN,
+        *ITEM_KIND_DARKKNIGHT,
+        *ITEM_KIND_HEBIGARASU,
+        *ITEM_KIND_KAWASAKI,
+        *ITEM_KIND_LIOLEUS,
+        *ITEM_KIND_SHOVELKNIGHT,
+        *ITEM_KIND_RODIN,
+        *ITEM_KIND_KNUCKLES,
+        *ITEM_KIND_KOZUKATA,
+        *ITEM_KIND_SUKAPON,
+        *ITEM_KIND_BAITO,
+        *ITEM_KIND_CLAPTRAP,
+        *ITEM_KIND_DRIVER,
+        *ITEM_KIND_DOSSUN,
+        *ITEM_KIND_SPRINGMAN,
+        *ITEM_KIND_WILYCAPSULE,
+        *ITEM_KIND_FLYANDHAND,
+        *ITEM_KIND_VINCE,
+        *ITEM_KIND_TIKI,
+        *ITEM_KIND_NIKKI,
+
+        *ITEM_KIND_NYARTH,
+        *ITEM_KIND_MARUMINE,
+        *ITEM_KIND_TOSAKINTO,
+        *ITEM_KIND_HITODEMAN,
+        *ITEM_KIND_KABIGON,
+        *ITEM_KIND_TOGEPY,
+        *ITEM_KIND_KIREIHANA,
+        *ITEM_KIND_SIRNIGHT,
+        *ITEM_KIND_METAGROSS,
+        *ITEM_KIND_FIRE,
+        *ITEM_KIND_MEW,
+        *ITEM_KIND_ENTEI,
+        *ITEM_KIND_SUICUNE,
+        *ITEM_KIND_LUGIA,
+        *ITEM_KIND_LATIASLATIOS,
+        *ITEM_KIND_KYOGRE,
+        *ITEM_KIND_DEOXYS,
+        *ITEM_KIND_EIEVUI,
+        *ITEM_KIND_YUKINOOH,
+        *ITEM_KIND_YAYAKOMA,
+        *ITEM_KIND_KOFUURAI,
+        *ITEM_KIND_MAAIIKA,
+        *ITEM_KIND_GIRATINA,
+        *ITEM_KIND_DARKRAI,
+        *ITEM_KIND_ZOROARK,
+        *ITEM_KIND_MELOETTA,
+        *ITEM_KIND_GENESECT,
+        *ITEM_KIND_TSUTARJA,
+        *ITEM_KIND_MIJUMARU,
+        *ITEM_KIND_HARIMARON,
+        *ITEM_KIND_FOKKO,
+        *ITEM_KIND_GOGOAT,
+        *ITEM_KIND_PEROPPAFU,
+        *ITEM_KIND_DEDENNE,
+        *ITEM_KIND_PALKIA,
+        *ITEM_KIND_ARCEUS,
+        *ITEM_KIND_VICTINI,
+        *ITEM_KIND_KYUREM,
+        *ITEM_KIND_KELDEO,
+        *ITEM_KIND_XERNEAS,
+        *ITEM_KIND_METAMON,
+        *ITEM_KIND_ROKONA,
+        *ITEM_KIND_NASSYA,
+        *ITEM_KIND_KITERUGUMA,
+        *ITEM_KIND_MIMIKKYU,
+        *ITEM_KIND_SOLGALEO,
+        *ITEM_KIND_LUNALA,
+        *ITEM_KIND_ROKON,
+        *ITEM_KIND_RAICHUA,
+        *ITEM_KIND_NAMAKOBUSHI,
+        *ITEM_KIND_TOGEDEMARU,
+        *ITEM_KIND_KASEY,
+        *ITEM_KIND_KAPUKOKEKO,
+        *ITEM_KIND_MARSHADOW,
+        *ITEM_KIND_HASSAM,
+    ];
+    let bosses: [i32; 12] = [
+        *ITEM_KIND_MASTERHAND,
+        *ITEM_KIND_CRAZYHAND,
+        *ITEM_KIND_GALLEOM,
+        *ITEM_KIND_GANONBOSS,
+        *ITEM_KIND_DRACULA,
+        *ITEM_KIND_DRACULA2,
+        *ITEM_KIND_MARX,
+        *ITEM_KIND_LIOLEUSBOSS,
+        *ITEM_KIND_KOOPAG,
+        *ITEM_KIND_KIILA,
+        *ITEM_KIND_DARZ,
+        *ITEM_KIND_PLAYABLE_MASTERHAND,
+    ];
+
+    if assists_pokemon.contains(&kind) {
+        Some(DEIN_ASSIST_AIM_Y)
+    } else if bosses.contains(&kind) {
+        Some(DEIN_BOSS_AIM_Y)
+    } else {
+        None
+    }
 }
 
 unsafe extern "C" fn zelda_dein_move_main(weapon: &mut L2CWeaponCommon) -> L2CValue {
@@ -141,13 +296,6 @@ unsafe extern "C" fn zelda_dein_move_main(weapon: &mut L2CWeaponCommon) -> L2CVa
         WorkModule::set_float(w_boma, DEIN_DIFFUSION_ACCEL, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_ACCEL);
         WorkModule::set_float(w_boma, speed_x * facing, WEAPON_ZELDA_DEIN_STATUS_WORK_ID_INIT_SPEED_X);
         WorkModule::set_float(w_boma, speed_y, WEAPON_ZELDA_DEIN_STATUS_WORK_ID_INIT_SPEED_Y);
-    } else if dein_type == DEIN_TYPE_SPEAD {
-        WorkModule::set_float(w_boma, DEIN_SPEAD_LIFE, *WEAPON_ZELDA_DEIN_STATUS_WORK_FLOAT_LIFE);
-        WorkModule::set_float(w_boma, DEIN_SPEAD_HOMING_FRAME, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_HOMING_FRAME);
-        WorkModule::set_float(w_boma, DEIN_SPEAD_SPEED_LIMIT, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_SPEED_LIMIT);
-        WorkModule::set_float(w_boma, 0.0, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_ACCEL);
-        WorkModule::set_float(w_boma, DEIN_SPEAD_INIT_SPEED_X * facing, WEAPON_ZELDA_DEIN_STATUS_WORK_ID_INIT_SPEED_X);
-        WorkModule::set_float(w_boma, 0.0, WEAPON_ZELDA_DEIN_STATUS_WORK_ID_INIT_SPEED_Y);
     } else if dein_type == DEIN_TYPE_BIG {
         WorkModule::set_float(w_boma, DEIN_BIG_LIFE, *WEAPON_ZELDA_DEIN_STATUS_WORK_FLOAT_LIFE);
         WorkModule::set_float(w_boma, DEIN_BIG_HOMING_FRAME, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_HOMING_FRAME);
@@ -177,10 +325,6 @@ unsafe extern "C" fn zelda_dein_game_move(agent: &mut L2CAgentBase) {
         if macros::is_excute(agent) {
             macros::ATTACK_FP(agent, 0, 0, Hash40::new("top"), 6.0, 60, 80, 0, 40, 3.8, 0.0, 0.0, 0.0, Hash40::new("collision_attr_elec"), 0.0, 1.0, 1.0, false, false, 0, *ATTACK_SOUND_LEVEL_M, *COLLISION_SOUND_ATTR_ELEC, *COLLISION_SITUATION_MASK_GA, false, *ATTACK_REGION_NONE, *COLLISION_CATEGORY_MASK_ALL, false, *COLLISION_PART_MASK_ALL, false, true, true, true, 0, false, false, *ATTACK_LR_CHECK_SPEED, false, false, false, false, false, *COLLISION_SHAPE_TYPE_SPHERE);
         }
-    } else if dein_type == DEIN_TYPE_SPEAD {
-        if macros::is_excute(agent) {
-            macros::ATTACK_FP(agent, 0, 0, Hash40::new("top"), 5.0, 60, 40, 0, 20, 2.0, 0.0, 0.0, 0.0, Hash40::new("collision_attr_elec"), 0.0, 1.0, 1.0, false, false, 0, *ATTACK_SOUND_LEVEL_S, *COLLISION_SOUND_ATTR_ELEC, *COLLISION_SITUATION_MASK_GA, false, *ATTACK_REGION_NONE, *COLLISION_CATEGORY_MASK_ALL, false, *COLLISION_PART_MASK_ALL, false, true, true, true, 0, false, false, *ATTACK_LR_CHECK_SPEED, false, false, false, false, false, *COLLISION_SHAPE_TYPE_SPHERE);
-        }
     } else if dein_type == DEIN_TYPE_BIG {
         if macros::is_excute(agent) {
             macros::ATTACK_FP(agent, 0, 0, Hash40::new("top"), 8.0, 45, 100, 0, 30, 7.8, 0.0, 0.0, 0.0, Hash40::new("collision_attr_elec"), 0.0, 1.0, 1.4, false, false, 0, *ATTACK_SOUND_LEVEL_L, *COLLISION_SOUND_ATTR_ELEC, *COLLISION_SITUATION_MASK_GA, false, *ATTACK_REGION_NONE, *COLLISION_CATEGORY_MASK_ALL, false, *COLLISION_PART_MASK_ALL, false, true, true, true, 0, false, false, *ATTACK_LR_CHECK_SPEED, false, false, false, false, false, *COLLISION_SHAPE_TYPE_SPHERE);
@@ -193,10 +337,6 @@ unsafe extern "C" fn zelda_dein_effect_move(agent: &mut L2CAgentBase) {
     if dein_type == DEIN_TYPE_DIFFUSION {
         if macros::is_excute(agent) {
             macros::EFFECT_FOLLOW(agent, Hash40::new("eleka_diffusion_shot"), Hash40::new("top"), 0, 0, 0, 0, 90, 0, 1.0, false);
-        }
-    } else if dein_type == DEIN_TYPE_SPEAD {
-        if macros::is_excute(agent) {
-            macros::EFFECT_FOLLOW(agent, Hash40::new("eleka_spead_shot"), Hash40::new("top"), 0, 0, 0, 0, 90, 0, 1.0, false);
         }
     } else if dein_type == DEIN_TYPE_BIG {
         if macros::is_excute(agent) {

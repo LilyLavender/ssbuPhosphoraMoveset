@@ -83,11 +83,8 @@ unsafe extern "C" fn zelda_speciallw_pre(fighter: &mut L2CFighterCommon) -> L2CV
 unsafe extern "C" fn zelda_game_speciallw(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 13.0);
     if macros::is_excute(agent) {
-        if WorkModule::get_int(agent.module_accessor, FIGHTER_ZELDA_INSTANCE_WORK_ID_INT_SPECIAL_LW_COOLDOWN) == 0 {
-            WorkModule::set_int(agent.module_accessor, SPECIAL_LW_COOLDOWN, FIGHTER_ZELDA_INSTANCE_WORK_ID_INT_SPECIAL_LW_COOLDOWN);
-            WorkModule::set_int(agent.module_accessor, DEIN_TYPE_BIG, FIGHTER_ZELDA_INSTANCE_WORK_ID_INT_DEIN_TYPE);
-            ArticleModule::generate_article(agent.module_accessor, *FIGHTER_ZELDA_GENERATE_ARTICLE_DEIN, false, -1);
-        }
+        WorkModule::set_int(agent.module_accessor, DEIN_TYPE_BIG, FIGHTER_ZELDA_INSTANCE_WORK_ID_INT_DEIN_TYPE);
+        ArticleModule::generate_article(agent.module_accessor, *FIGHTER_ZELDA_GENERATE_ARTICLE_DEIN, false, -1);
     }
     frame(agent.lua_state_agent, 14.0);
     if macros::is_excute(agent) {
