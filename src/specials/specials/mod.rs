@@ -7,7 +7,56 @@ unsafe extern "C" fn zelda_game_specialsstart(agent: &mut L2CAgentBase) {
     }
 }
 
-unsafe extern "C" fn zelda_game_specialsend(_agent: &mut L2CAgentBase) {
+unsafe extern "C" fn zelda_game_specialsend(agent: &mut L2CAgentBase) {
+    if WorkModule::get_int(agent.module_accessor, FIGHTER_ZELDA_INSTANCE_WORK_ID_INT_DEIN_TYPE) == DEIN_TYPE_BIG {
+        macros::FT_MOTION_RATE(agent, 1.0);
+    } else {
+        macros::FT_MOTION_RATE(agent, 0.9);
+    }
+}
+
+unsafe extern "C" fn zelda_effect_specialsend(_agent: &mut L2CAgentBase) {}
+
+unsafe extern "C" fn zelda_specialsend_main(fighter: &mut L2CFighterCommon) -> L2CValue {
+    fighter.sub_shift_status_main(L2CValue::Ptr(zelda_specialsend_main_loop as *const () as _))
+}
+
+unsafe extern "C" fn zelda_specialsend_main_loop(fighter: &mut L2CFighterCommon) -> L2CValue {
+    let boma = fighter.module_accessor;
+    if CancelModule::is_enable_cancel(boma) {
+        if fighter.sub_wait_ground_check_common(false.into()).get_bool()
+        || fighter.sub_air_check_fall_common().get_bool() {
+            return 1.into();
+        }
+    }
+
+    let is_ground = fighter.global_table[SITUATION_KIND] == *SITUATION_KIND_GROUND;
+    if MotionModule::is_end(boma) {
+        if is_ground {
+            fighter.change_status(FIGHTER_STATUS_KIND_WAIT.into(), false.into());
+        } else {
+            fighter.change_status(FIGHTER_STATUS_KIND_FALL.into(), false.into());
+        }
+        return 0.into();
+    }
+
+    let is_changing = StatusModule::is_changing(boma);
+    if is_changing || StatusModule::is_situation_changed(boma) {
+        if is_ground {
+            KineticModule::change_kinetic(boma, *FIGHTER_KINETIC_TYPE_GROUND_STOP);
+            GroundModule::correct(boma, smash::app::GroundCorrectKind(*GROUND_CORRECT_KIND_GROUND_CLIFF_STOP_ATTACK));
+        } else {
+            KineticModule::change_kinetic(boma, *FIGHTER_KINETIC_TYPE_AIR_STOP);
+            sv_kinetic_energy!(set_brake, fighter, *FIGHTER_KINETIC_ENERGY_ID_STOP, SHOT_AIR_BRAKE_X, 0.0);
+            GroundModule::correct(boma, smash::app::GroundCorrectKind(*GROUND_CORRECT_KIND_AIR));
+        }
+        if is_changing {
+            let motion = if is_ground { Hash40::new("special_s_end") } else { Hash40::new("special_air_s_end") };
+            MotionModule::change_motion(boma, motion, 0.0, 1.0, false, 0.0, false, false);
+        }
+    }
+
+    return 0.into();
 }
 
 unsafe extern "C" fn zelda_specials_main(fighter: &mut L2CFighterCommon) -> L2CValue {
@@ -97,6 +146,9 @@ pub fn install() {
         .game_acmd("game_specialairsstart", zelda_game_specialsstart, Default)
         .game_acmd("game_specialsend", zelda_game_specialsend, Default)
         .game_acmd("game_specialairsend", zelda_game_specialsend, Default)
+        .effect_acmd("effect_specialsend", zelda_effect_specialsend, Default)
+        .effect_acmd("effect_specialairsend", zelda_effect_specialsend, Default)
+        .status(Main, *FIGHTER_ZELDA_STATUS_KIND_SPECIAL_S_END, zelda_specialsend_main)
         .status(Main, *FIGHTER_STATUS_KIND_SPECIAL_S, zelda_specials_main)
         .status(Pre, *FIGHTER_STATUS_KIND_SPECIAL_S, zelda_specials_pre)
         .install();

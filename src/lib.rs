@@ -26,6 +26,8 @@ pub use variables::*;
 // zelda flags
 const FIGHTER_ZELDA_INSTANCE_WORK_ID_FLAG_ATTACK_HI_4_CANCEL : i32 = 0x200000E6;
 const FIGHTER_ZELDA_INSTANCE_WORK_ID_FLAG_ATTACK_11_AERIAL : i32 = 0x200000E7;
+const FIGHTER_ZELDA_INSTANCE_WORK_ID_FLAG_SHOT_STALL : i32 = 0x200000E8;
+const FIGHTER_ZELDA_INSTANCE_WORK_ID_FLAG_SHOT_STALL_USED : i32 = 0x200000E9;
 // zelda ints
 const FIGHTER_ZELDA_INSTANCE_WORK_ID_INT_DEIN_TYPE : i32 = 0x200000C5;
 // dein ints
@@ -355,5 +357,6 @@ pub fn main() {
             );
         }
         arcrop_register_event_callback(arcropolis_api::Event::ModFilesystemMounted, mods_mounted);
+        smashline::update_weapon_count(*FIGHTER_KIND_ZELDA, *FIGHTER_ZELDA_GENERATE_ARTICLE_DEIN, DEIN_MAX_COUNT);
     }
 }

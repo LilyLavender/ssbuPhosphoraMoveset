@@ -52,6 +52,14 @@ unsafe extern "C" fn zelda_dein_move_exec(weapon: &mut L2CWeaponCommon) -> L2CVa
         speed_y = speed_y + accel_y;
     }
 
+    // Bounce off stage
+    if WorkModule::get_int(w_boma, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_INT_TYPE) == DEIN_TYPE_DIFFUSION {
+        if let Some((bounce_x, bounce_y)) = dein_bounce(w_boma, speed_x, speed_y) {
+            speed_x = bounce_x;
+            speed_y = bounce_y;
+        }
+    }
+
     // Limit speed
     let final_total_speed = (speed_x.powf(2.0) + speed_y.powf(2.0)).powf(0.5);
     if final_total_speed > speed_limit {
@@ -62,6 +70,52 @@ unsafe extern "C" fn zelda_dein_move_exec(weapon: &mut L2CWeaponCommon) -> L2CVa
     // Set speed
     sv_kinetic_energy!(set_speed, weapon, *WEAPON_KINETIC_ENERGY_RESERVE_ID_NORMAL, speed_x, speed_y);
     return 0.into();
+}
+
+// Rets speed after a bounce
+unsafe fn dein_bounce(boma: *mut BattleObjectModuleAccessor, speed_x: f32, speed_y: f32) -> Option<(f32, f32)> {
+    let speed = (speed_x * speed_x + speed_y * speed_y).sqrt();
+    if speed == 0.0 {
+        return None;
+    }
+    let (dir_x, dir_y) = (speed_x / speed, speed_y / speed);
+    let (x, y) = (PostureModule::pos_x(boma), PostureModule::pos_y(boma));
+    let reach = speed + DEIN_DIFFUSION_BOUNCE_RAY_MARGIN;
+    ray_hit(boma, x, y, dir_x * reach, dir_y * reach)?;
+
+    // Get slope
+    let (side_x, side_y) = (-dir_y * DEIN_DIFFUSION_BOUNCE_PROBE_OFFSET, dir_x * DEIN_DIFFUSION_BOUNCE_PROBE_OFFSET);
+    let left = ray_hit(boma, x + side_x, y + side_y, dir_x * reach * 2.0, dir_y * reach * 2.0);
+    let right = ray_hit(boma, x - side_x, y - side_y, dir_x * reach * 2.0, dir_y * reach * 2.0);
+    if let (Some((left_x, left_y)), Some((right_x, right_y))) = (left, right) {
+        let (along_x, along_y) = (left_x - right_x, left_y - right_y);
+        let length = (along_x * along_x + along_y * along_y).sqrt();
+        if length > 0.001 {
+            // Mirror speed
+            let (along_x, along_y) = (along_x / length, along_y / length);
+            let dot = speed_x * along_x + speed_y * along_y;
+            return Some((2.0 * dot * along_x - speed_x, 2.0 * dot * along_y - speed_y));
+        }
+    }
+
+    Some((-speed_x, -speed_y))
+}
+
+// Location of ray hit
+unsafe fn ray_hit(boma: *mut BattleObjectModuleAccessor, x: f32, y: f32, ray_x: f32, ray_y: f32) -> Option<(f32, f32)> {
+    let mut out = RayOut { v: Vector2f { x: 0.0, y: 0.0 }, _pad: [0.0; 2] };
+    if GroundModule::ray_check_hit_pos(boma, &Vector2f { x, y }, &Vector2f { x: ray_x, y: ray_y }, &mut out.v, true) {
+        Some((out.v.x, out.v.y))
+    } else {
+        None
+    }
+}
+
+// fixes an annoying crash
+#[repr(C, align(16))]
+struct RayOut {
+    v: Vector2f,
+    _pad: [f32; 2],
 }
 
 // Find target

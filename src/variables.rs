@@ -18,12 +18,15 @@ pub const ATTACK_AIR_F_ADD_SPEED_Y_JAB: f32 = 0.8;      // Fair added speed y fr
 pub const ATTACK_AIR_B_ADD_SPEED_Y_JAB: f32 = 0.8;      // Bair added speed y from jab
 pub const ATTACK_AIR_HI_ADD_SPEED_Y_JAB: f32 = 1.2;     // Uair added speed y from jab
 pub const ATTACK_AIR_LW_ADD_SPEED_Y_JAB: f32 = 1.0;     // Dair added speed y from jab
+pub const SHOT_STALL_END_FRAME: f32 = 25.0;             // Frame of shot anim stall ends on
+pub const SHOT_AIR_BRAKE_X: f32 = 0.06;                 // Brake on shot stall
 
 // Dein
 pub const DEIN_TYPE_DIFFUSION: i32 = 0;     // Neutral special: straight, accelerating, no homing
 pub const DEIN_TYPE_BIG: i32 = 2;           // Down special: starts from rest, homes for a bit, long-lived
 pub const DEIN_ASSIST_AIM_Y: f32 = 6.0;     // Height above an assist or pokemon to aim at
 pub const DEIN_BOSS_AIM_Y: f32 = 15.0;      // Height above a boss to aim at
+pub const DEIN_MAX_COUNT: i32 = 3;          // Max shot count
 
 // Dein (diffusion)
 pub const DEIN_DIFFUSION_LIFE: f32 = 60.0;                  // Life
@@ -34,6 +37,8 @@ pub const DEIN_DIFFUSION_INIT_SPEED_X: f32 = 1.0;           // Launch x speed wh
 pub const DEIN_DIFFUSION_INIT_SPEED_X_ANGLED: f32 = 0.866;  // Launch x speed when angled (cos 30°)
 pub const DEIN_DIFFUSION_INIT_SPEED_Y_ANGLED: f32 = 0.5;    // Launch y speed when angled (sin 30°)
 pub const DEIN_DIFFUSION_STICK_Y_THRESHOLD: f32 = 0.5;      // Stick y tilt needed to angle the shot up or down
+pub const DEIN_DIFFUSION_BOUNCE_RAY_MARGIN: f32 = 2.0;      // Raycheck length
+pub const DEIN_DIFFUSION_BOUNCE_PROBE_OFFSET: f32 = 0.5;    // Offset of rays to measure slope with
 
 // Dein (big)
 pub const DEIN_BIG_LIFE: f32 = 180.0;                       // Life
