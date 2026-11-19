@@ -8,6 +8,12 @@ unsafe extern "C" fn zelda_frame(fighter: &mut L2CFighterCommon) {
     && status_kind != *FIGHTER_STATUS_KIND_ATTACK_AIR {
         WorkModule::off_flag(fighter.module_accessor, FIGHTER_ZELDA_INSTANCE_WORK_ID_FLAG_ATTACK_HI_4_CANCEL);
     }
+
+    // Jab aerial helper
+    if status_kind != *FIGHTER_STATUS_KIND_ATTACK
+    && status_kind != *FIGHTER_STATUS_KIND_ATTACK_AIR {
+        WorkModule::off_flag(fighter.module_accessor, FIGHTER_ZELDA_INSTANCE_WORK_ID_FLAG_ATTACK_11_AERIAL);
+    }
 }
 
 pub fn install() {

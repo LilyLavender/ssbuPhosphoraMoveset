@@ -23,6 +23,7 @@ unsafe extern "C" fn zelda_attack11_main(fighter: &mut L2CFighterCommon) -> L2CV
             *FIGHTER_COMMAND_ATTACK_AIR_KIND_N
         };
         ControlModule::set_attack_air_kind(boma, attack_air_kind);
+        WorkModule::on_flag(boma, FIGHTER_ZELDA_INSTANCE_WORK_ID_FLAG_ATTACK_11_AERIAL);
         fighter.change_status(FIGHTER_STATUS_KIND_ATTACK_AIR.into(), true.into());
     }
     return 0.into();
