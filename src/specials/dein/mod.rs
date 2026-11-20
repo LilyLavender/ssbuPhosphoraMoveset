@@ -390,11 +390,11 @@ unsafe extern "C" fn zelda_dein_game_move(agent: &mut L2CAgentBase) {
     let dein_type = WorkModule::get_int(agent.module_accessor, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_INT_TYPE);
     if dein_type == DEIN_TYPE_DIFFUSION {
         if macros::is_excute(agent) {
-            macros::ATTACK_FP(agent, 0, 0, Hash40::new("top"), 6.0, 60, 80, 0, 40, 3.8, 0.0, 0.0, 0.0, Hash40::new("collision_attr_elec"), 0.0, 1.0, 1.0, false, false, 0, *ATTACK_SOUND_LEVEL_M, *COLLISION_SOUND_ATTR_ELEC, *COLLISION_SITUATION_MASK_GA, false, *ATTACK_REGION_NONE, *COLLISION_CATEGORY_MASK_ALL, false, *COLLISION_PART_MASK_ALL, false, true, true, true, 0, false, false, *ATTACK_LR_CHECK_SPEED, false, false, false, false, false, *COLLISION_SHAPE_TYPE_SPHERE);
+            macros::ATTACK_FP(agent, 0, 0, Hash40::new("top"), 8.0, 60, 80, 0, 40, 3.8, 0.0, 0.0, 0.0, Hash40::new("collision_attr_elec"), 0.0, 1.0, 1.0, false, false, 0, *ATTACK_SOUND_LEVEL_M, *COLLISION_SOUND_ATTR_ELEC, *COLLISION_SITUATION_MASK_GA, false, *ATTACK_REGION_NONE, *COLLISION_CATEGORY_MASK_ALL, false, *COLLISION_PART_MASK_ALL, false, true, true, true, 0, false, false, *ATTACK_LR_CHECK_SPEED, false, false, false, false, false, *COLLISION_SHAPE_TYPE_SPHERE);
         }
     } else if dein_type == DEIN_TYPE_BIG {
         if macros::is_excute(agent) {
-            macros::ATTACK_FP(agent, 0, 0, Hash40::new("top"), 8.0, 45, 100, 0, 30, 7.8, 0.0, 0.0, 0.0, Hash40::new("collision_attr_elec"), 0.0, 1.0, 1.4, false, false, 0, *ATTACK_SOUND_LEVEL_L, *COLLISION_SOUND_ATTR_ELEC, *COLLISION_SITUATION_MASK_GA, false, *ATTACK_REGION_NONE, *COLLISION_CATEGORY_MASK_ALL, false, *COLLISION_PART_MASK_ALL, false, true, true, true, 0, false, false, *ATTACK_LR_CHECK_SPEED, false, false, false, false, false, *COLLISION_SHAPE_TYPE_SPHERE);
+            macros::ATTACK_FP(agent, 0, 0, Hash40::new("top"), 14.0, 45, 95, 0, 40, 7.8, 0.0, 0.0, 0.0, Hash40::new("collision_attr_elec"), 0.0, 1.8, 1.4, false, false, 10, *ATTACK_SOUND_LEVEL_L, *COLLISION_SOUND_ATTR_ELEC, *COLLISION_SITUATION_MASK_GA, false, *ATTACK_REGION_NONE, *COLLISION_CATEGORY_MASK_ALL, false, *COLLISION_PART_MASK_ALL, false, true, true, true, 0, false, false, *ATTACK_LR_CHECK_SPEED, false, false, false, false, false, *COLLISION_SHAPE_TYPE_SPHERE);
         }
     }
 }
