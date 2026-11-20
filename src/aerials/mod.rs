@@ -81,6 +81,7 @@ unsafe extern "C" fn zelda_effect_attackairf(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 5.0);
     if macros::is_excute(agent) {
         macros::EFFECT_FOLLOW(agent, Hash40::new("sys_attack_arc_d"), Hash40::new("top"), -1.5, 6.4, 8.4, 180, 200, 67, 0.95, false);
+        macros::LAST_EFFECT_SET_COLOR(agent, 0.3, 0.6, 2.5);
         macros::LAST_EFFECT_SET_RATE(agent, 1.3);
     }
 }
@@ -112,6 +113,12 @@ unsafe extern "C" fn zelda_game_attackairb(agent: &mut L2CAgentBase) {
 }
 
 unsafe extern "C" fn zelda_effect_attackairb(agent: &mut L2CAgentBase) {
+    frame(agent.lua_state_agent, 7.0);
+    if macros::is_excute(agent) {
+        macros::EFFECT_FOLLOW(agent, Hash40::new("sys_attack_arc_d"), Hash40::new("top"), 2, 11, 0, 0, 130, 300, 1.0, true);
+        macros::LAST_EFFECT_SET_COLOR(agent, 0.3, 0.6, 2.5);
+        macros::LAST_EFFECT_SET_RATE(agent, 1.1);
+    }
     frame(agent.lua_state_agent, 8.0);
     if macros::is_excute(agent) {
         macros::EFFECT(agent, Hash40::new("sys_attack_impact"), Hash40::new("top"), 0, 9.3, -14, 0, 0, 0, 1.1, 0, 0, 0, 0, 0, 360, true);
