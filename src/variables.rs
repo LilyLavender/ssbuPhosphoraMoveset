@@ -23,6 +23,9 @@ pub const SHOT_AIR_BRAKE_X: f32 = 0.06;                 // Brake on shot stall
 pub const SPECIAL_S_BURST_START_FRAME: f32 = 15.0;      // Frame of side b burst starts on
 pub const SPECIAL_S_BURST_END_FRAME: f32 = 24.0;        // Frame of side b burst ends on
 pub const SPECIAL_S_BURST_SPEED: f32 = 4.0;             // Horizontal speed for side b burst
+pub const SPECIAL_HI_TRAVEL_MUL: f32 = 0.62;            // Up b travel distance (as a mul of vanilla)
+pub const SPECIAL_HI_TRAVEL_FRAME_MUL: f32 = 0.6;       // Up b travel time (as a mul of vanilla)
+pub const SPECIAL_HI_CHAIN_STICK: f32 = 0.5;            // Required stick tilt in any direction for an automatic 2nd up b
 
 // Dein
 pub const DEIN_TYPE_DIFFUSION: i32 = 0;     // Neutral special: straight, accelerating, no homing
