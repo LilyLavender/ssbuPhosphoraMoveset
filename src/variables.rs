@@ -20,6 +20,9 @@ pub const ATTACK_AIR_HI_ADD_SPEED_Y_JAB: f32 = 1.2;     // Uair added speed y fr
 pub const ATTACK_AIR_LW_ADD_SPEED_Y_JAB: f32 = 1.0;     // Dair added speed y from jab
 pub const SHOT_STALL_END_FRAME: f32 = 25.0;             // Frame of shot anim stall ends on
 pub const SHOT_AIR_BRAKE_X: f32 = 0.06;                 // Brake on shot stall
+pub const SPECIAL_S_BURST_START_FRAME: f32 = 15.0;      // Frame of side b burst starts on
+pub const SPECIAL_S_BURST_END_FRAME: f32 = 24.0;        // Frame of side b burst ends on
+pub const SPECIAL_S_BURST_SPEED: f32 = 4.0;             // Horizontal speed for side b burst
 
 // Dein
 pub const DEIN_TYPE_DIFFUSION: i32 = 0;     // Neutral special: straight, accelerating, no homing

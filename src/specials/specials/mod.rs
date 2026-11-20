@@ -1,9 +1,57 @@
 use super::*;
 
+// ACMD
 unsafe extern "C" fn zelda_game_specialsstart(agent: &mut L2CAgentBase) {
-    frame(agent.lua_state_agent, 14.0);
+    macros::FT_MOTION_RATE(agent, 0.4);
+    frame(agent.lua_state_agent, 15.0);
+    macros::FT_MOTION_RATE(agent, 1.333);
     if macros::is_excute(agent) {
-        StatusModule::change_status_request_from_script(agent.module_accessor, FIGHTER_ZELDA_STATUS_KIND_SPECIAL_S_END.into(), true.into());
+        macros::ATTACK(agent, 0, 0, Hash40::new("top"), 9.0, 38, 85, 0, 50, 5.5, 0.0, 8.0, 4.0, Some(0.0), Some(8.0), Some(-2.0), 1.2, 1.0, *ATTACK_SETOFF_KIND_ON, *ATTACK_LR_CHECK_F, false, 0, 0.0, 0, false, false, false, false, true, *COLLISION_SITUATION_MASK_GA, *COLLISION_CATEGORY_MASK_ALL, *COLLISION_PART_MASK_ALL, false, Hash40::new("collision_attr_elec"), *ATTACK_SOUND_LEVEL_M, *COLLISION_SOUND_ATTR_ELEC, *ATTACK_REGION_BODY);
+    }
+    frame(agent.lua_state_agent, 18.0);
+    if macros::is_excute(agent) {
+        macros::ATTACK(agent, 0, 0, Hash40::new("top"), 7.5, 38, 85, 0, 50, 5.5, 0.0, 8.0, 4.0, Some(0.0), Some(8.0), Some(-2.0), 1.2, 1.0, *ATTACK_SETOFF_KIND_ON, *ATTACK_LR_CHECK_F, false, 0, 0.0, 0, false, false, false, false, true, *COLLISION_SITUATION_MASK_GA, *COLLISION_CATEGORY_MASK_ALL, *COLLISION_PART_MASK_ALL, false, Hash40::new("collision_attr_elec"), *ATTACK_SOUND_LEVEL_M, *COLLISION_SOUND_ATTR_ELEC, *ATTACK_REGION_BODY);
+    }
+    frame(agent.lua_state_agent, 21.0);
+    if macros::is_excute(agent) {
+        macros::ATTACK(agent, 0, 0, Hash40::new("top"), 6.0, 38, 85, 0, 50, 5.5, 0.0, 8.0, 4.0, Some(0.0), Some(8.0), Some(-2.0), 1.2, 1.0, *ATTACK_SETOFF_KIND_ON, *ATTACK_LR_CHECK_F, false, 0, 0.0, 0, false, false, false, false, true, *COLLISION_SITUATION_MASK_GA, *COLLISION_CATEGORY_MASK_ALL, *COLLISION_PART_MASK_ALL, false, Hash40::new("collision_attr_elec"), *ATTACK_SOUND_LEVEL_M, *COLLISION_SOUND_ATTR_ELEC, *ATTACK_REGION_BODY);
+    }
+    frame(agent.lua_state_agent, 24.0);
+    macros::FT_MOTION_RATE(agent, 0.37);
+    if macros::is_excute(agent) {
+        AttackModule::clear_all(agent.module_accessor);
+        let lr = PostureModule::lr(agent.module_accessor);
+        sv_kinetic_energy!(set_speed, agent, *FIGHTER_KINETIC_ENERGY_ID_STOP, 1.5 * lr, 0.0);
+    }
+    frame(agent.lua_state_agent, 38.0);
+    if macros::is_excute(agent) {
+        CancelModule::enable_cancel(agent.module_accessor);
+    }
+}
+
+unsafe extern "C" fn zelda_effect_specialszip(agent: &mut L2CAgentBase) {
+    frame(agent.lua_state_agent, 12.0);
+    if macros::is_excute(agent) {
+        macros::EFFECT(agent, Hash40::new("sys_smash_flash_s"), Hash40::new("top"), 0, 10, 0, 0, 0, 0, 1.2, 0, 0, 0, 0, 0, 0, true);
+    }
+    frame(agent.lua_state_agent, 15.0);
+    if macros::is_excute(agent) {
+        macros::EFFECT_FOLLOW(agent, Hash40::new("eleka_spead_shot"), Hash40::new("top"), 0, 8, 2, 0, 90, 0, 2.0, true);
+        macros::EFFECT_FOLLOW(agent, Hash40::new("sys_attack_speedline"), Hash40::new("top"), 0, 8, -4, 0, 0, 0, 1.1, true);
+        macros::LANDING_EFFECT(agent, Hash40::new("sys_dash_smoke"), Hash40::new("top"), -2, 0, 0, 0, 0, 0, 0.8, 0, 0, 0, 0, 0, 0, false);
+    }
+    frame(agent.lua_state_agent, 24.0);
+    if macros::is_excute(agent) {
+        macros::EFFECT_OFF_KIND(agent, Hash40::new("sys_attack_speedline"), false, true);
+        macros::EFFECT_OFF_KIND(agent, Hash40::new("eleka_spead_shot"), false, true);
+    }
+}
+
+unsafe extern "C" fn zelda_sound_specialszip(agent: &mut L2CAgentBase) {
+    frame(agent.lua_state_agent, 15.0);
+    if macros::is_excute(agent) {
+        macros::PLAY_SEQUENCE(agent, Hash40::new("seq_zelda_rnd_attack"));
+        macros::PLAY_SE(agent, Hash40::new("se_zelda_attackhard_l01"));
     }
 }
 
@@ -17,6 +65,7 @@ unsafe extern "C" fn zelda_game_specialsend(agent: &mut L2CAgentBase) {
 
 unsafe extern "C" fn zelda_effect_specialsend(_agent: &mut L2CAgentBase) {}
 
+// STATUS
 unsafe extern "C" fn zelda_specialsend_main(fighter: &mut L2CFighterCommon) -> L2CValue {
     fighter.sub_shift_status_main(L2CValue::Ptr(zelda_specialsend_main_loop as *const () as _))
 }
@@ -60,48 +109,64 @@ unsafe extern "C" fn zelda_specialsend_main_loop(fighter: &mut L2CFighterCommon)
 }
 
 unsafe extern "C" fn zelda_specials_main(fighter: &mut L2CFighterCommon) -> L2CValue {
-    PostureModule::set_stick_lr(fighter.module_accessor, 0.0);
-    PostureModule::update_rot_y_lr(fighter.module_accessor);
+    let boma = fighter.module_accessor;
+    PostureModule::set_stick_lr(boma, 0.0);
+    PostureModule::update_rot_y_lr(boma);
+    let motion = if fighter.global_table[SITUATION_KIND] == *SITUATION_KIND_GROUND { Hash40::new("special_s_start") } else { Hash40::new("special_air_s_start") };
+    MotionModule::change_motion(boma, motion, 0.0, 1.0, false, 0.0, false, false);
     fighter.sub_shift_status_main(L2CValue::Ptr(zelda_specials_main_loop as *const () as _))
 }
 
 unsafe extern "C" fn zelda_specials_main_loop(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if fighter.sub_wait_ground_check_common(false.into()).get_bool()
-    || fighter.sub_air_check_fall_common().get_bool() {
-        return 1.into();
+    let boma = fighter.module_accessor;
+    if CancelModule::is_enable_cancel(boma) {
+        WorkModule::unable_transition_term(boma, *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_SPECIAL_S);
+        if fighter.sub_wait_ground_check_common(false.into()).get_bool()
+        || fighter.sub_air_check_fall_common().get_bool() {
+            return 1.into();
+        }
     }
 
-    let is_end = MotionModule::is_end(fighter.module_accessor);
-    if is_end {
-        if fighter.global_table[SITUATION_KIND] == *SITUATION_KIND_GROUND {
+    let is_ground = fighter.global_table[SITUATION_KIND] == *SITUATION_KIND_GROUND;
+    if MotionModule::is_end(boma) {
+        if is_ground {
             fighter.change_status(FIGHTER_STATUS_KIND_WAIT.into(), false.into());
         } else {
             fighter.change_status(FIGHTER_STATUS_KIND_FALL.into(), false.into());
         }
+        return 0.into();
     }
-    
-    let is_changing = StatusModule::is_changing(fighter.module_accessor);
-    if is_changing || fighter.global_table[PREV_SITUATION_KIND].get_i32() != fighter.global_table[SITUATION_KIND].get_i32() {
-        if fighter.global_table[SITUATION_KIND] == *SITUATION_KIND_GROUND {
-            KineticModule::change_kinetic(fighter.module_accessor, *FIGHTER_KINETIC_TYPE_GROUND_STOP);
-            GroundModule::correct(fighter.module_accessor, smash::app::GroundCorrectKind(*GROUND_CORRECT_KIND_GROUND_CLIFF_STOP_ATTACK));
+
+    let frame = MotionModule::frame(boma);
+    if StatusModule::is_changing(boma) || StatusModule::is_situation_changed(boma) {
+        if is_ground {
+            KineticModule::change_kinetic(boma, *FIGHTER_KINETIC_TYPE_GROUND_STOP);
+            GroundModule::correct(boma, smash::app::GroundCorrectKind(*GROUND_CORRECT_KIND_GROUND_CLIFF_STOP_ATTACK));
             fighter.sub_fighter_cliff_check(GROUND_CLIFF_CHECK_KIND_NONE.into());
-            if !WorkModule::is_flag(fighter.module_accessor, *FIGHTER_ZELDA_STATUS_SPECIAL_N_FLAG_MOT_CHANGE) {
-                MotionModule::change_motion(fighter.module_accessor, Hash40::new("special_s_start"), 0.0, 1.0, false, 0.0, false, false);
-                WorkModule::on_flag(fighter.module_accessor, *FIGHTER_ZELDA_STATUS_SPECIAL_N_FLAG_MOT_CHANGE)
-            } else {
-                MotionModule::change_motion_inherit_frame(fighter.module_accessor, Hash40::new("special_s_start"), -1.0, 1.0, 0.0, false, false);
-            }
         } else {
-            GroundModule::correct(fighter.module_accessor, smash::app::GroundCorrectKind(*GROUND_CORRECT_KIND_AIR));
+            KineticModule::change_kinetic(boma, *FIGHTER_KINETIC_TYPE_AIR_STOP);
+            sv_kinetic_energy!(set_brake, fighter, *FIGHTER_KINETIC_ENERGY_ID_STOP, SHOT_AIR_BRAKE_X, 0.0);
+            GroundModule::correct(boma, smash::app::GroundCorrectKind(*GROUND_CORRECT_KIND_AIR));
             fighter.sub_fighter_cliff_check(GROUND_CLIFF_CHECK_KIND_ON_DROP_BOTH_SIDES.into());
-            if !WorkModule::is_flag(fighter.module_accessor, *FIGHTER_ZELDA_STATUS_SPECIAL_N_FLAG_MOT_CHANGE) {
-                MotionModule::change_motion(fighter.module_accessor, Hash40::new("special_air_s_start"), 0.0, 1.0, false, 0.0, false, false);
-                WorkModule::on_flag(fighter.module_accessor, *FIGHTER_ZELDA_STATUS_SPECIAL_N_FLAG_MOT_CHANGE)
-            } else {
-                MotionModule::change_motion_inherit_frame(fighter.module_accessor, Hash40::new("special_air_s_start"), -1.0, 1.0, 0.0, false, false);
+
+            if frame < SPECIAL_S_BURST_END_FRAME {
+                sv_kinetic_energy!(set_speed, fighter, *FIGHTER_KINETIC_ENERGY_ID_GRAVITY, 0.0);
             }
         }
+    }
+
+    // Once per airtime
+    if !is_ground {
+        WorkModule::on_flag(boma, FIGHTER_ZELDA_INSTANCE_WORK_ID_FLAG_SPECIAL_S_USED);
+        if frame < SPECIAL_S_BURST_END_FRAME {
+            KineticModule::unable_energy(boma, *FIGHTER_KINETIC_ENERGY_ID_GRAVITY);
+        } else {
+            KineticModule::enable_energy(boma, *FIGHTER_KINETIC_ENERGY_ID_GRAVITY);
+        }
+    }
+    if frame >= SPECIAL_S_BURST_START_FRAME
+    && frame < SPECIAL_S_BURST_END_FRAME {
+        sv_kinetic_energy!(set_speed, fighter, *FIGHTER_KINETIC_ENERGY_ID_STOP, SPECIAL_S_BURST_SPEED * PostureModule::lr(boma), 0.0);
     }
 
     if fighter.sub_transition_group_check_air_cliff().get_bool() {
@@ -144,6 +209,8 @@ pub fn install() {
         .set_costume(marked_costumes())
         .game_acmd("game_specialsstart", zelda_game_specialsstart, Default)
         .game_acmd("game_specialairsstart", zelda_game_specialsstart, Default)
+        .effect_acmd("effect_specialszip", zelda_effect_specialszip, Default)
+        .sound_acmd("sound_specialszip", zelda_sound_specialszip, Default)
         .game_acmd("game_specialsend", zelda_game_specialsend, Default)
         .game_acmd("game_specialairsend", zelda_game_specialsend, Default)
         .effect_acmd("effect_specialsend", zelda_effect_specialsend, Default)

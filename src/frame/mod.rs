@@ -15,9 +15,17 @@ unsafe extern "C" fn zelda_frame(fighter: &mut L2CFighterCommon) {
         WorkModule::off_flag(fighter.module_accessor, FIGHTER_ZELDA_INSTANCE_WORK_ID_FLAG_ATTACK_11_AERIAL);
     }
 
+    // Side b once per airtime
+    let is_damage = (*FIGHTER_STATUS_KIND_DAMAGE..=*FIGHTER_STATUS_KIND_DAMAGE_FALL).contains(&status_kind);
+    let is_air = fighter.global_table[SITUATION_KIND].get_i32() == *SITUATION_KIND_AIR;
+    if !is_air || is_damage {
+        WorkModule::off_flag(fighter.module_accessor, FIGHTER_ZELDA_INSTANCE_WORK_ID_FLAG_SPECIAL_S_USED);
+    } else if WorkModule::is_flag(fighter.module_accessor, FIGHTER_ZELDA_INSTANCE_WORK_ID_FLAG_SPECIAL_S_USED) {
+        WorkModule::unable_transition_term(fighter.module_accessor, *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_SPECIAL_S);
+    }
+
     // Stall during neutral & down b
     let boma = fighter.module_accessor;
-    let is_air = fighter.global_table[SITUATION_KIND].get_i32() == *SITUATION_KIND_AIR;
     if !is_air {
         WorkModule::off_flag(boma, FIGHTER_ZELDA_INSTANCE_WORK_ID_FLAG_SHOT_STALL_USED);
     }
@@ -38,9 +46,21 @@ unsafe extern "C" fn zelda_frame(fighter: &mut L2CFighterCommon) {
     }
 }
 
+// Agent init
+unsafe extern "C" fn zelda_on_start(fighter: &mut L2CFighterCommon) {
+    fighter.global_table[CHECK_SPECIAL_S_UNIQ].assign(&L2CValue::Ptr(zelda_check_special_s_uniq as *const () as _));
+}
+
+unsafe extern "C" fn zelda_check_special_s_uniq(fighter: &mut L2CFighterCommon) -> L2CValue {
+    let is_air = fighter.global_table[SITUATION_KIND].get_i32() == *SITUATION_KIND_AIR;
+    let is_used = WorkModule::is_flag(fighter.module_accessor, FIGHTER_ZELDA_INSTANCE_WORK_ID_FLAG_SPECIAL_S_USED);
+    (!(is_air && is_used)).into()
+}
+
 pub fn install() {
     Agent::new("zelda")
         .set_costume(marked_costumes())
+        .on_start(zelda_on_start)
         .on_line(Main, zelda_frame)
         .install();
 }
