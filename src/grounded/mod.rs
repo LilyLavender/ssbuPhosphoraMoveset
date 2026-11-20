@@ -36,7 +36,7 @@ unsafe extern "C" fn zelda_sound_attack11(_agent: &mut L2CAgentBase) {}
 
 unsafe extern "C" fn zelda_expression_attack11(_agent: &mut L2CAgentBase) {}
 
-unsafe extern "C" fn zelda_game_attacks3hi(agent: &mut L2CAgentBase) {
+unsafe extern "C" fn zelda_game_attackhi3(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 7.0);
     if macros::is_excute(agent) {
         macros::ATTACK(agent, 0, 0, Hash40::new("legr"), 10.0, 88, 126, 0, 45, 4.0, 0.0, 1.0, 0.0, None, None, None, 1.0, 1.0, *ATTACK_SETOFF_KIND_ON, *ATTACK_LR_CHECK_F, false, 0, 0.0, 0, false, false, false, false, true, *COLLISION_SITUATION_MASK_GA, *COLLISION_CATEGORY_MASK_ALL, *COLLISION_PART_MASK_ALL, false, Hash40::new("collision_attr_normal"), *ATTACK_SOUND_LEVEL_M, *COLLISION_SOUND_ATTR_KICK, *ATTACK_REGION_KICK);
@@ -58,7 +58,7 @@ unsafe extern "C" fn zelda_game_attacks3hi(agent: &mut L2CAgentBase) {
     }
 }
 
-unsafe extern "C" fn zelda_effect_attacks3hi(agent: &mut L2CAgentBase) {
+unsafe extern "C" fn zelda_effect_attackhi3(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 6.0);
     if macros::is_excute(agent) {
         macros::EFFECT_FOLLOW_FLIP(agent, Hash40::new("sys_attack_arc_d"), Hash40::new("sys_attack_arc_d"), Hash40::new("top"), 0, 10, 1, 0, 0, 90, 1, true, *EF_FLIP_YZ);
@@ -66,7 +66,7 @@ unsafe extern "C" fn zelda_effect_attacks3hi(agent: &mut L2CAgentBase) {
     }
 }
 
-unsafe extern "C" fn zelda_game_attacks3lw(agent: &mut L2CAgentBase) {
+unsafe extern "C" fn zelda_game_attacks3(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 5.0);
     if macros::is_excute(agent) {
         macros::ATTACK(agent, 0, 0, Hash40::new("top"), 10.0, 74, 126, 0, 45, 5.0, 0.0, 0.0, 9.0, Some(0.0), Some(6.5), Some(9.0), 3.0, 1.0, *ATTACK_SETOFF_KIND_OFF, *ATTACK_LR_CHECK_F, false, 0, 0.0, 0, false, false, false, false, true, *COLLISION_SITUATION_MASK_GA, *COLLISION_CATEGORY_MASK_ALL, *COLLISION_PART_MASK_ALL, false, Hash40::new("collision_attr_elec"), *ATTACK_SOUND_LEVEL_L, *COLLISION_SOUND_ATTR_ELEC, *ATTACK_REGION_ENERGY);
@@ -78,7 +78,7 @@ unsafe extern "C" fn zelda_game_attacks3lw(agent: &mut L2CAgentBase) {
     macros::FT_MOTION_RATE(agent, 1.1);
 }
 
-unsafe extern "C" fn zelda_effect_attacks3lw(agent: &mut L2CAgentBase) {
+unsafe extern "C" fn zelda_effect_attacks3(agent: &mut L2CAgentBase) {
     if macros::is_excute(agent) {
         macros::EFFECT_FOLLOW_NO_STOP(agent, Hash40::new("sys_flash"), Hash40::new("havel"), 0, 1, 0, 0, 0, 0, 0.6, true);
         macros::EFFECT_FOLLOW_NO_STOP(agent, Hash40::new("sys_hit_elec"), Hash40::new("top"), 0, 4, 9, 0, 0, 0, 1, true);
@@ -155,10 +155,10 @@ pub fn install() {
         .sound_acmd("sound_attack11", zelda_sound_attack11, Default)
         .expression_acmd("expression_attack11", zelda_expression_attack11, Default)
         .status(Main, *FIGHTER_STATUS_KIND_ATTACK, zelda_attack11_main)
-        .game_acmd("game_attacks3hi", zelda_game_attacks3hi, Default)
-        .effect_acmd("effect_attacks3hi", zelda_effect_attacks3hi, Default)
-        .game_acmd("game_attacks3lw", zelda_game_attacks3lw, Default)
-        .effect_acmd("effect_attacks3lw", zelda_effect_attacks3lw, Default)
+        .game_acmd("game_attackhi3", zelda_game_attackhi3, Default)
+        .effect_acmd("effect_attackhi3", zelda_effect_attackhi3, Default)
+        .game_acmd("game_attacks3", zelda_game_attacks3, Default)
+        .effect_acmd("effect_attacks3", zelda_effect_attacks3, Default)
         .game_acmd("game_attacklw3", zelda_game_attacklw3, Default)
         .effect_acmd("effect_attacklw3", zelda_effect_attacklw3, Default)
         .game_acmd("game_attackdash", zelda_game_attackdash, Default)
