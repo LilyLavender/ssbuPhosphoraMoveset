@@ -295,6 +295,90 @@ unsafe extern "C" fn zelda_expression_throwlw(agent: &mut L2CAgentBase) {
     }
 }
 
+unsafe extern "C" fn zelda_effect_catch(agent: &mut L2CAgentBase) {
+    if get_value_float(agent.lua_state_agent, *SO_VAR_FLOAT_LR) < 0.0 {
+        if macros::is_excute(agent) {
+            macros::EFFECT_FOLLOW(agent, Hash40::new("phosphora_catch_flash"), Hash40::new("haver"), -0.5, 0, 0.5, 0, 0, 0, 0.95, true);
+            macros::EFFECT_FOLLOW(agent, Hash40::new("phosphora_catch_flash"), Hash40::new("havel"), 0.5, 0, -0.5, 0, 0, 0, 0.95, true);
+        }
+    } else {
+        if macros::is_excute(agent) {
+            macros::EFFECT_FOLLOW(agent, Hash40::new("phosphora_catch_flash"), Hash40::new("haver"), 0.5, 0, -0.5, 0, 0, 0, 0.95, true);
+            macros::EFFECT_FOLLOW(agent, Hash40::new("phosphora_catch_flash"), Hash40::new("havel"), -0.5, 0, 0.5, 0, 0, 0, 0.95, true);
+        }
+    }
+    frame(agent.lua_state_agent, 18.0);
+    if macros::is_excute(agent) {
+        macros::EFFECT_OFF_KIND(agent, Hash40::new("phosphora_catch_flash"), false, true);
+    }
+}
+
+unsafe extern "C" fn zelda_effect_catchattack(agent: &mut L2CAgentBase) {
+    if macros::is_excute(agent) {
+        macros::EFFECT_OFF_KIND(agent, Hash40::new("phosphora_catch_flash"), true, true);
+    }
+    frame(agent.lua_state_agent, 1.0);
+    if macros::is_excute(agent) {
+        macros::EFFECT_FOLLOW_FLIP(agent, Hash40::new("phosphora_atk_flash2"), Hash40::new("phosphora_atk_flash2"), Hash40::new("havel"), -0.5, 0, 0, 0, 0, 0, 1, true, *EF_FLIP_YZ);
+    }
+}
+
+unsafe extern "C" fn zelda_effect_catchdash(agent: &mut L2CAgentBase) {
+    if get_value_float(agent.lua_state_agent, *SO_VAR_FLOAT_LR) < 0.0 {
+        frame(agent.lua_state_agent, 2.0);
+        if macros::is_excute(agent) {
+            macros::EFFECT_FOLLOW(agent, Hash40::new("phosphora_catch_flash"), Hash40::new("haver"), -0.5, 0, 0, 0, 0, 0, 0.95, true);
+            macros::LAST_EFFECT_SET_RATE(agent, 1.2);
+            macros::EFFECT_FOLLOW(agent, Hash40::new("phosphora_catch_flash"), Hash40::new("havel"), 0.5, 0, 0, 0, 0, 0, 0.95, true);
+            macros::LAST_EFFECT_SET_RATE(agent, 1.2);
+        }
+        frame(agent.lua_state_agent, 18.0);
+        if macros::is_excute(agent) {
+            macros::EFFECT_OFF_KIND(agent, Hash40::new("phosphora_catch_flash"), false, true);
+        }
+    } else {
+        frame(agent.lua_state_agent, 2.0);
+        if macros::is_excute(agent) {
+            macros::EFFECT_FOLLOW(agent, Hash40::new("phosphora_catch_flash"), Hash40::new("haver"), 0.5, 0, 0, 0, 0, 0, 0.95, true);
+            macros::LAST_EFFECT_SET_RATE(agent, 1.2);
+            macros::EFFECT_FOLLOW(agent, Hash40::new("phosphora_catch_flash"), Hash40::new("havel"), -0.5, 0, 0, 0, 0, 0, 0.95, true);
+            macros::LAST_EFFECT_SET_RATE(agent, 1.2);
+        }
+        frame(agent.lua_state_agent, 18.0);
+        if macros::is_excute(agent) {
+            macros::EFFECT_OFF_KIND(agent, Hash40::new("phosphora_catch_flash"), false, true);
+        }
+    }
+}
+
+unsafe extern "C" fn zelda_effect_catchturn(agent: &mut L2CAgentBase) {
+    if get_value_float(agent.lua_state_agent, *SO_VAR_FLOAT_LR) < 0.0 {
+        if macros::is_excute(agent) {
+            macros::EFFECT_FOLLOW(agent, Hash40::new("phosphora_catch_flash"), Hash40::new("haver"), -0.5, 0, 0.5, 0, 0, 0, 0.95, true);
+            macros::EFFECT_FOLLOW(agent, Hash40::new("phosphora_catch_flash"), Hash40::new("havel"), 0.5, 0, -0.5, 0, 0, 0, 0.95, true);
+        }
+    } else {
+        if macros::is_excute(agent) {
+            macros::EFFECT_FOLLOW(agent, Hash40::new("phosphora_catch_flash"), Hash40::new("haver"), 0.5, 0, -0.5, 0, 0, 0, 0.95, true);
+            macros::EFFECT_FOLLOW(agent, Hash40::new("phosphora_catch_flash"), Hash40::new("havel"), -0.5, 0, 0.5, 0, 0, 0, 0.95, true);
+        }
+    }
+}
+
+unsafe extern "C" fn zelda_effect_catchwait(agent: &mut L2CAgentBase) {
+    frame(agent.lua_state_agent, 1.0);
+    loop {
+        wait(agent.lua_state_agent, 1.0);
+        if macros::is_excute(agent) {
+            macros::EFFECT_FOLLOW_FLIP(agent, Hash40::new("phosphora_catch_flash"), Hash40::new("phosphora_catch_flash"), Hash40::new("havel"), -0.5, 0, 0, 0, 0, 0, 1.1, true, *EF_FLIP_YZ);
+        }
+        wait(agent.lua_state_agent, 14.0);
+        if macros::is_excute(agent) {
+            macros::EFFECT_OFF_KIND(agent, Hash40::new("phosphora_catch_flash"), true, true);
+        }
+    }
+}
+
 pub fn install() {
     Agent::new("zelda")
         .set_costume(marked_costumes())
@@ -315,5 +399,10 @@ pub fn install() {
         .effect_acmd("effect_throwlw", zelda_effect_throwlw, Default)
         .sound_acmd("sound_throwlw", zelda_sound_throwlw, Default)
         .expression_acmd("expression_throwlw", zelda_expression_throwlw, Default)
+        .effect_acmd("effect_catch", zelda_effect_catch, Default)
+        .effect_acmd("effect_catchattack", zelda_effect_catchattack, Default)
+        .effect_acmd("effect_catchdash", zelda_effect_catchdash, Default)
+        .effect_acmd("effect_catchturn", zelda_effect_catchturn, Default)
+        .effect_acmd("effect_catchwait", zelda_effect_catchwait, Default)
         .install();
 }

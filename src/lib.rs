@@ -324,6 +324,8 @@ extern "C" fn mods_mounted(_ev: arcropolis_api::Event) {
     smashes::install();
     specials::install();
     throws::install();
+    finalsmash::install();
+    misc::install();
 }
 
 pub unsafe fn is_phosphora(boma: *mut BattleObjectModuleAccessor) -> bool {
@@ -347,6 +349,8 @@ mod grounded;
 mod smashes;
 mod specials;
 mod throws;
+mod finalsmash;
+mod misc;
 mod variables;
 
 #[skyline::main(name = "phosphora_moveset")]

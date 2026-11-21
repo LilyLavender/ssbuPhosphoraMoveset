@@ -35,12 +35,12 @@ unsafe extern "C" fn zelda_game_specialairhistart(agent: &mut L2CAgentBase) {
 unsafe extern "C" fn zelda_effect_specialhistart(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 10.0);
     if macros::is_excute(agent) {
-        macros::EFFECT_FLW_UNSYNC_VIS(agent, Hash40::new("eleka_teleport_out"), Hash40::new("top"), 0, 8, 0, 0, 0, 0, 1, false);
+        macros::EFFECT_FLW_UNSYNC_VIS(agent, Hash40::new("phosphora_teleport_out"), Hash40::new("top"), 0, 8, 0, 0, 0, 0, 1, false);
         EffectModule::enable_sync_init_pos_last(agent.module_accessor);
     }
     frame(agent.lua_state_agent, 14.0);
     if macros::is_excute(agent) {
-        macros::EFFECT_FOLLOW(agent, Hash40::new("eleka_spead_shot"), Hash40::new("top"), 0, 8, 0, 0, 90, 0, 1.6, true);
+        macros::EFFECT_FOLLOW(agent, Hash40::new("phosphora_spead_shot"), Hash40::new("top"), 0, 8, 0, 0, 90, 0, 1.6, true);
     }
 }
 
@@ -84,8 +84,8 @@ unsafe extern "C" fn zelda_game_specialairhi(agent: &mut L2CAgentBase) {
 
 unsafe extern "C" fn zelda_effect_specialhi(agent: &mut L2CAgentBase) {
     if macros::is_excute(agent) {
-        macros::EFFECT_OFF_KIND(agent, Hash40::new("eleka_spead_shot"), false, true);
-        macros::EFFECT_FLW_UNSYNC_VIS(agent, Hash40::new("eleka_teleport_in"), Hash40::new("top"), 0, 8, 0, 0, 0, 0, 1, false);
+        macros::EFFECT_OFF_KIND(agent, Hash40::new("phosphora_spead_shot"), false, true);
+        macros::EFFECT_FLW_UNSYNC_VIS(agent, Hash40::new("phosphora_teleport_in"), Hash40::new("top"), 0, 8, 0, 0, 0, 0, 1, false);
         EffectModule::enable_sync_init_pos_last(agent.module_accessor);
     }
 }

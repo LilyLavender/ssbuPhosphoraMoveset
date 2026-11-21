@@ -92,7 +92,7 @@ unsafe extern "C" fn zelda_game_speciallw(agent: &mut L2CAgentBase) {
 unsafe extern "C" fn zelda_effect_speciallw(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 24.0);
     if macros::is_excute(agent) {
-        macros::EFFECT(agent, Hash40::new("eleka_big_shot_muz"), Hash40::new("rot"), 0, 0, 8, 0, 0, 0, 0.9, 0, 0, 0, 0, 0, 0, true);
+        macros::EFFECT(agent, Hash40::new("phosphora_big_shot_muz"), Hash40::new("rot"), 0, 0, 8, 0, 0, 0, 0.9, 0, 0, 0, 0, 0, 0, true);
     }
 }
 

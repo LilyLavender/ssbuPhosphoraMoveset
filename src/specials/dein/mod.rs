@@ -376,12 +376,12 @@ unsafe extern "C" fn zelda_dein_move_main_loop(weapon: &mut L2CWeaponCommon) -> 
 unsafe extern "C" fn zelda_dein_move_end(weapon: &mut L2CWeaponCommon) -> L2CValue {
     let w_boma = weapon.module_accessor;
     let is_big = WorkModule::get_int(w_boma, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_INT_TYPE) == DEIN_TYPE_BIG;
-    let shot = if is_big { Hash40::new("eleka_big_shot") } else { Hash40::new("eleka_diffusion_shot") };
+    let shot = if is_big { Hash40::new("phosphora_big_shot") } else { Hash40::new("phosphora_diffusion_shot") };
     EffectModule::kill_kind(w_boma, shot, true, true);
     if is_big {
-        macros::EFFECT(weapon, Hash40::new("zelda_din_bullet_end"), Hash40::new("top"), 0, 0, 0, 0, 0, 0, 2.0, 0, 0, 0, 0, 0, 0, false);
+        macros::EFFECT(weapon, Hash40::new("phosphora_din_bullet_end"), Hash40::new("top"), 0, 0, 0, 0, 0, 0, 2.0, 0, 0, 0, 0, 0, 0, false);
     } else {
-        macros::EFFECT(weapon, Hash40::new("eleka_diffusion_shot_end"), Hash40::new("top"), 0, 0, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, 0, 0, false);
+        macros::EFFECT(weapon, Hash40::new("phosphora_diffusion_shot_end"), Hash40::new("top"), 0, 0, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, 0, 0, false);
     }
     return 0.into();
 }
@@ -403,11 +403,11 @@ unsafe extern "C" fn zelda_dein_effect_move(agent: &mut L2CAgentBase) {
     let dein_type = WorkModule::get_int(agent.module_accessor, WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_INT_TYPE);
     if dein_type == DEIN_TYPE_DIFFUSION {
         if macros::is_excute(agent) {
-            macros::EFFECT_FOLLOW(agent, Hash40::new("eleka_diffusion_shot"), Hash40::new("top"), 0, 0, 0, 0, 90, 0, 1.0, false);
+            macros::EFFECT_FOLLOW(agent, Hash40::new("phosphora_diffusion_shot"), Hash40::new("top"), 0, 0, 0, 0, 90, 0, 1.0, false);
         }
     } else if dein_type == DEIN_TYPE_BIG {
         if macros::is_excute(agent) {
-            macros::EFFECT_FOLLOW(agent, Hash40::new("eleka_big_shot"), Hash40::new("top"), 0, 0, 0, 0, 90, 0, 1.0, false);
+            macros::EFFECT_FOLLOW(agent, Hash40::new("phosphora_big_shot"), Hash40::new("top"), 0, 0, 0, 0, 90, 0, 1.0, false);
         }
     }
 }

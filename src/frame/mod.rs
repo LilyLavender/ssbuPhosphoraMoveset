@@ -66,7 +66,7 @@ unsafe extern "C" fn zelda_frame(fighter: &mut L2CFighterCommon) {
         if WorkModule::is_flag(boma, FIGHTER_ZELDA_INSTANCE_WORK_ID_FLAG_SPECIAL_HI_ACTIVE) {
             // Kill effects
             WorkModule::off_flag(boma, FIGHTER_ZELDA_INSTANCE_WORK_ID_FLAG_SPECIAL_HI_ACTIVE);
-            EffectModule::kill_kind(boma, Hash40::new("eleka_spead_shot"), false, true);
+            EffectModule::kill_kind(boma, Hash40::new("phosphora_spead_shot"), false, true);
         }
         if fighter.global_table[SITUATION_KIND].get_i32() != *SITUATION_KIND_AIR || is_damage {
             WorkModule::off_flag(boma, FIGHTER_ZELDA_INSTANCE_WORK_ID_FLAG_SPECIAL_HI_USED_1);
@@ -74,8 +74,6 @@ unsafe extern "C" fn zelda_frame(fighter: &mut L2CFighterCommon) {
         } else if status_kind == *FIGHTER_STATUS_KIND_FALL_SPECIAL
         && StatusModule::prev_status_kind(boma, 0) == *FIGHTER_ZELDA_STATUS_KIND_SPECIAL_HI_3
         && !WorkModule::is_flag(boma, FIGHTER_ZELDA_INSTANCE_WORK_ID_FLAG_SPECIAL_HI_USED_2) {
-            let jump_count_max = WorkModule::get_int(boma, *FIGHTER_INSTANCE_WORK_ID_INT_JUMP_COUNT_MAX);
-            WorkModule::set_int(boma, jump_count_max, *FIGHTER_INSTANCE_WORK_ID_INT_JUMP_COUNT);
             let stick_x = ControlModule::get_stick_x(boma);
             let stick_y = ControlModule::get_stick_y(boma);
             let next_status = if (stick_x * stick_x + stick_y * stick_y).sqrt() >= SPECIAL_HI_CHAIN_STICK { *FIGHTER_STATUS_KIND_SPECIAL_HI } else { *FIGHTER_STATUS_KIND_FALL };

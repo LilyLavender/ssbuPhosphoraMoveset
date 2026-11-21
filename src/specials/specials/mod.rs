@@ -29,6 +29,40 @@ unsafe extern "C" fn zelda_game_specialsstart(agent: &mut L2CAgentBase) {
     }
 }
 
+unsafe extern "C" fn zelda_effect_specialsstart(agent: &mut L2CAgentBase) {
+    if macros::is_excute(agent) {
+        macros::LANDING_EFFECT(agent, Hash40::new("sys_action_smoke_h"), Hash40::new("top"), -3, 0, 0, 0, 0, 0, 0.8, 0, 0, 0, 0, 0, 0, false);
+        macros::EFFECT_FOLLOW(agent, Hash40::new("phosphora_din_start"), Hash40::new("havel"), 0, 0, 0, 0, 0, 0, 1, true);
+        macros::FLASH(agent, 1, 1, 1, 0.588);
+    }
+    frame(agent.lua_state_agent, 2.0);
+    if macros::is_excute(agent) {
+        macros::FLASH(agent, 1, 0.275, 0, 0.784);
+        macros::FLASH_FRM(agent, 12, 1, 0.275, 0, 0);
+    }
+    frame(agent.lua_state_agent, 14.0);
+    if macros::is_excute(agent) {
+        macros::COL_NORMAL(agent);
+    }
+}
+
+unsafe extern "C" fn zelda_effect_specialairsstart(agent: &mut L2CAgentBase) {
+    if macros::is_excute(agent) {
+        macros::LANDING_EFFECT(agent, Hash40::new("sys_action_smoke_h"), Hash40::new("top"), -3, 0, 0, 0, 0, 0, 0.8, 0, 0, 0, 0, 0, 0, false);
+        macros::EFFECT_FOLLOW(agent, Hash40::new("phosphora_din_start"), Hash40::new("havel"), 0, 0, 0, 0, 0, 0, 1, true);
+        macros::FLASH(agent, 1, 1, 1, 0.588);
+    }
+    frame(agent.lua_state_agent, 2.0);
+    if macros::is_excute(agent) {
+        macros::FLASH(agent, 1, 0.275, 0, 0.784);
+        macros::FLASH_FRM(agent, 12, 1, 0.275, 0, 0);
+    }
+    frame(agent.lua_state_agent, 14.0);
+    if macros::is_excute(agent) {
+        macros::COL_NORMAL(agent);
+    }
+}
+
 unsafe extern "C" fn zelda_effect_specialszip(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 12.0);
     if macros::is_excute(agent) {
@@ -36,14 +70,14 @@ unsafe extern "C" fn zelda_effect_specialszip(agent: &mut L2CAgentBase) {
     }
     frame(agent.lua_state_agent, 15.0);
     if macros::is_excute(agent) {
-        macros::EFFECT_FOLLOW(agent, Hash40::new("eleka_spead_shot"), Hash40::new("top"), 0, 8, 2, 0, 90, 0, 2.0, true);
+        macros::EFFECT_FOLLOW(agent, Hash40::new("phosphora_spead_shot"), Hash40::new("top"), 0, 8, 2, 0, 90, 0, 2.0, true);
         macros::EFFECT_FOLLOW(agent, Hash40::new("sys_attack_speedline"), Hash40::new("top"), 0, 8, -4, 0, 0, 0, 1.1, true);
         macros::LANDING_EFFECT(agent, Hash40::new("sys_dash_smoke"), Hash40::new("top"), -2, 0, 0, 0, 0, 0, 0.8, 0, 0, 0, 0, 0, 0, false);
     }
     frame(agent.lua_state_agent, 24.0);
     if macros::is_excute(agent) {
         macros::EFFECT_OFF_KIND(agent, Hash40::new("sys_attack_speedline"), false, true);
-        macros::EFFECT_OFF_KIND(agent, Hash40::new("eleka_spead_shot"), false, true);
+        macros::EFFECT_OFF_KIND(agent, Hash40::new("phosphora_spead_shot"), false, true);
     }
 }
 
@@ -209,6 +243,8 @@ pub fn install() {
         .set_costume(marked_costumes())
         .game_acmd("game_specialsstart", zelda_game_specialsstart, Default)
         .game_acmd("game_specialairsstart", zelda_game_specialsstart, Default)
+        .effect_acmd("effect_specialsstart", zelda_effect_specialsstart, Default)
+        .effect_acmd("effect_specialairsstart", zelda_effect_specialairsstart, Default)
         .effect_acmd("effect_specialszip", zelda_effect_specialszip, Default)
         .sound_acmd("sound_specialszip", zelda_sound_specialszip, Default)
         .game_acmd("game_specialsend", zelda_game_specialsend, Default)
