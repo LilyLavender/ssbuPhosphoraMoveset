@@ -218,6 +218,8 @@ extern "C" fn mods_mounted(_ev: arcropolis_api::Event) {
         ..std::default::Default::default()
     });
 
+    the_csk_collection_api::set_fighter_jingle(smash::hash40("ui_chara_phosphora"), "z62_f_pitb");
+
     the_csk_collection_api::add_chara_layout_db_entry_info(the_csk_collection_api::CharacterLayoutDatabaseEntry {
         ui_layout_id: smash::hash40("ui_chara_phosphora_00"), 
         ui_chara_id: the_csk_collection_api::Hash40Type::Overwrite(smash::hash40("ui_chara_phosphora")),
