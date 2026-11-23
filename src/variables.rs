@@ -4,9 +4,8 @@ use super::*;
 pub const STICK_THRESHOLD: f32 = 0.707;     // sin & cos component of 45°
 
 // Phosphora
+// Aerials
 pub const ATTACK_11_AERIAL_FRAME: f32 = 7.0;            // Frame of jab when it transitions to an aerial
-pub const ATTACK_HI4_CANCEL_POS_Y: f32 = 3.0;           // Height added when up smash is cancelled into up air
-pub const ATTACK_HI4_CANCEL_ADD_SPEED_Y: f32 = 0.8;     // Speed y added when up smash cancels into up air
 pub const ATTACK_AIR_HI_CANCEL_DAMAGE_MUL: f32 = 1.5;   // Damage multiplier on uair when being cancelled into
 pub const ATTACK_AIR_N_ADD_SPEED_Y: f32 = 0.2;          // Nair added speed y
 pub const ATTACK_AIR_F_ADD_SPEED_Y: f32 = 0.25;         // Fair added speed y
@@ -18,14 +17,29 @@ pub const ATTACK_AIR_F_ADD_SPEED_Y_JAB: f32 = 0.8;      // Fair added speed y fr
 pub const ATTACK_AIR_B_ADD_SPEED_Y_JAB: f32 = 0.8;      // Bair added speed y from jab
 pub const ATTACK_AIR_HI_ADD_SPEED_Y_JAB: f32 = 1.2;     // Uair added speed y from jab
 pub const ATTACK_AIR_LW_ADD_SPEED_Y_JAB: f32 = 1.0;     // Dair added speed y from jab
-pub const SHOT_STALL_END_FRAME: f32 = 25.0;             // Frame of shot anim stall ends on
-pub const SHOT_AIR_BRAKE_X: f32 = 0.06;                 // Brake on shot stall
-pub const SPECIAL_S_BURST_START_FRAME: f32 = 15.0;      // Frame of side b burst starts on
-pub const SPECIAL_S_BURST_END_FRAME: f32 = 24.0;        // Frame of side b burst ends on
-pub const SPECIAL_S_BURST_SPEED: f32 = 4.0;             // Horizontal speed for side b burst
-pub const SPECIAL_HI_TRAVEL_MUL: f32 = 0.62;            // Up b travel distance (as a mul of vanilla)
-pub const SPECIAL_HI_TRAVEL_FRAME_MUL: f32 = 0.6;       // Up b travel time (as a mul of vanilla)
-pub const SPECIAL_HI_CHAIN_STICK: f32 = 0.5;            // Required stick tilt in any direction for an automatic 2nd up b
+// Smash attacks
+pub const ATTACK_HI4_CANCEL_POS_Y: f32 = 3.0;           // Height added when up smash is cancelled into up air
+pub const ATTACK_HI4_CANCEL_ADD_SPEED_Y: f32 = 0.8;     // Speed y added when up smash cancels into up air
+// Side special
+pub const SHOT_STALL_END_FRAME: f32 = 25.0;         // Frame of shot anim stall ends on
+pub const SHOT_AIR_BRAKE_X: f32 = 0.06;             // Brake on shot stall
+pub const SPECIAL_S_BURST_START_FRAME: f32 = 15.0;  // Frame of side b burst starts on
+pub const SPECIAL_S_BURST_END_FRAME: f32 = 24.0;    // Frame of side b burst ends on
+pub const SPECIAL_S_BURST_SPEED: f32 = 4.0;         // Horizontal speed for side b burst
+// Up special
+pub const SPECIAL_HI_TRAVEL_MUL: f32 = 0.62;        // Up b travel distance (as a mul of vanilla)
+pub const SPECIAL_HI_TRAVEL_FRAME_MUL: f32 = 0.6;   // Up b travel time (as a mul of vanilla)
+pub const SPECIAL_HI_CHAIN_STICK: f32 = 0.5;        // Required stick tilt in any direction for an automatic 2nd up b
+// Final Smash
+pub const FINAL_DASH_SPEED: f32 = 4.0;          // Speed of fs dash
+pub const FINAL_DASH_DISTANCE: f32 = 200.0;     // Max distance of the dash
+pub const FINAL_DASH_FRAME_LIMIT: i32 = 150;    // Maximum frames dash lasts for
+pub const FINAL_DASH_HOLD_FRAME: i32 = 24;      // Frame at which chariot starts moving
+pub const FINAL_DASH_MIN_FRAME: i32 = 12;       // Earliest frame dash is cancellable
+pub const FINAL_RIDE_Y: f32 = 6.0;              // Position of Phosphora above the chariot
+pub const FINAL_CHARIOT_GROUND_Y: f32 = -1.0;   // Position of chariot & horse above ground
+pub const FINAL_HORSE_AHEAD: f32 = 30.0;        // How far ahead of the chariot horses run
+pub const FINAL_HORSE_SIDE: f32 = 6.0;          // "z" distance each horse is offset by
 
 // Dein
 pub const DEIN_TYPE_DIFFUSION: i32 = 0;     // Neutral special: straight, accelerating, no homing

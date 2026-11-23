@@ -23,7 +23,7 @@ use {
 use table_const::*;
 pub use variables::*;
 
-// zelda flags
+// Zelda flags
 const FIGHTER_ZELDA_INSTANCE_WORK_ID_FLAG_ATTACK_HI_4_CANCEL : i32 = 0x200000E6;
 const FIGHTER_ZELDA_INSTANCE_WORK_ID_FLAG_ATTACK_11_AERIAL : i32 = 0x200000E7;
 const FIGHTER_ZELDA_INSTANCE_WORK_ID_FLAG_SHOT_STALL : i32 = 0x200000E8;
@@ -34,16 +34,24 @@ const FIGHTER_ZELDA_INSTANCE_WORK_ID_FLAG_SPECIAL_HI_USED_1 : i32 = 0x200000EC;
 const FIGHTER_ZELDA_INSTANCE_WORK_ID_FLAG_SPECIAL_HI_USED_2 : i32 = 0x200000ED;
 const FIGHTER_ZELDA_INSTANCE_WORK_ID_FLAG_SPECIAL_HI_SCALED : i32 = 0x200000EE;
 const FIGHTER_ZELDA_INSTANCE_WORK_ID_FLAG_SPECIAL_HI_START : i32 = 0x200000EF;
-// zelda ints
+// Zelda ints
 const FIGHTER_ZELDA_INSTANCE_WORK_ID_INT_DEIN_TYPE : i32 = 0x200000C5;
-// dein ints
+// Dein ints
 const WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_INT_TYPE : i32 = 0x1000000B;
-// dein floats
+// Dein floats
 const WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_HOMING_FRAME : i32 = 0x4;
 const WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_SPEED_LIMIT : i32 = 0x5;
 const WEAPON_ZELDA_DEIN_INSTANCE_WORK_ID_FLOAT_ACCEL : i32 = 0x6;
 const WEAPON_ZELDA_DEIN_STATUS_WORK_ID_INIT_SPEED_X : i32 = 0x7;
 const WEAPON_ZELDA_DEIN_STATUS_WORK_ID_INIT_SPEED_Y : i32 = 0x8;
+// Chariot/Horse
+pub static mut FIGHTER_ZELDA_GENERATE_ARTICLE_CHARIOT : i32 = -1;
+pub static mut WEAPON_KIND_ZELDA_CHARIOT : i32 = -1;
+pub static mut FIGHTER_ZELDA_GENERATE_ARTICLE_HORSE : i32 = -1;
+pub static mut WEAPON_KIND_ZELDA_HORSE : i32 = -1;
+const FIGHTER_ZELDA_INSTANCE_WORK_ID_INT_FINAL_HORSE_SIDE : i32 = 0x100000C6;
+const FIGHTER_ZELDA_INSTANCE_WORK_ID_INT_FINAL_DASH_FRAME : i32 = 0x100000C7;
+const FIGHTER_ZELDA_INSTANCE_WORK_ID_FLOAT_FINAL_DASH_START_X : i32 = 0x50;
 
 pub static mut MARKED_COLORS: [bool; 256] = [false; 256];
 
@@ -370,5 +378,13 @@ pub fn main() {
         }
         arcrop_register_event_callback(arcropolis_api::Event::ModFilesystemMounted, mods_mounted);
         smashline::update_weapon_count(*FIGHTER_KIND_ZELDA, *FIGHTER_ZELDA_GENERATE_ARTICLE_DEIN, DEIN_MAX_COUNT);
+
+        let chariot = smashline::clone_weapon("zelda", "chariot", *WEAPON_KIND_PIT_CHARIOT, false);
+        FIGHTER_ZELDA_GENERATE_ARTICLE_CHARIOT = chariot.generate_id;
+        WEAPON_KIND_ZELDA_CHARIOT = chariot.weapon_id;
+        let horse = smashline::clone_weapon("zelda", "horse", *WEAPON_KIND_PIT_HORSE, false);
+        FIGHTER_ZELDA_GENERATE_ARTICLE_HORSE = horse.generate_id;
+        WEAPON_KIND_ZELDA_HORSE = horse.weapon_id;
+        smashline::update_weapon_count(*FIGHTER_KIND_ZELDA, FIGHTER_ZELDA_GENERATE_ARTICLE_HORSE, 2);
     }
 }
