@@ -15,6 +15,12 @@ unsafe extern "C" fn zelda_final_main_loop(fighter: &mut L2CFighterCommon) -> L2
     0.into()
 }
 
+unsafe fn zelda_final_vanish_se(boma: *mut BattleObjectModuleAccessor) {
+    if !SoundModule::is_playing(boma, Hash40::new("se_zelda_final04")) {
+        SoundModule::play_se(boma, Hash40::new("se_zelda_final04"), true, false, false, false, smash::app::enSEType(0));
+    }
+}
+
 unsafe extern "C" fn zelda_finalloop_main(fighter: &mut L2CFighterCommon) -> L2CValue {
     let boma = fighter.module_accessor;
 
@@ -60,6 +66,9 @@ unsafe extern "C" fn zelda_finalloop_main_loop(fighter: &mut L2CFighterCommon) -
     // Trans to end if max distance, max frame, or player stopped
     let stop = dash_frame >= FINAL_DASH_MIN_FRAME && ControlModule::check_button_trigger(boma, *CONTROL_PAD_BUTTON_SPECIAL);
     let travelled = (PostureModule::pos_x(boma) - WorkModule::get_float(boma, FIGHTER_ZELDA_INSTANCE_WORK_ID_FLOAT_FINAL_DASH_START_X)).abs();
+    if travelled >= FINAL_DASH_DISTANCE - 10 * FINAL_DASH_SPEED {
+        zelda_final_vanish_se(boma);
+    }
     if travelled >= FINAL_DASH_DISTANCE
     || dash_frame >= FINAL_DASH_FRAME_LIMIT
     || stop {
@@ -82,6 +91,7 @@ unsafe extern "C" fn zelda_finalloop_end(fighter: &mut L2CFighterCommon) -> L2CV
     if fighter.global_table[STATUS_KIND].get_i32() != *FIGHTER_ZELDA_STATUS_KIND_FINAL_END {
         return smashline::original_status(End, fighter, *FIGHTER_ZELDA_STATUS_KIND_FINAL_END)(fighter);
     }
+    zelda_final_vanish_se(boma);
     0.into()
 }
 
@@ -143,7 +153,11 @@ unsafe extern "C" fn zelda_effect_finalloop(agent: &mut L2CAgentBase) {
 unsafe extern "C" fn zelda_sound_finalloop(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 1.0);
     if macros::is_excute(agent) {
-        macros::PLAY_STATUS(agent, Hash40::new("se_zelda_final03"));
+        macros::PLAY_SE_NO_3D(agent, Hash40::new("se_zelda_final03"));
+    }
+    frame(agent.lua_state_agent, 24.0);
+    if macros::is_excute(agent) {
+        macros::PLAY_SE(agent, Hash40::new("se_zelda_final03_end"));
     }
 }
 
