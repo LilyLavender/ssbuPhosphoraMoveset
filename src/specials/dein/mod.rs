@@ -140,21 +140,27 @@ unsafe fn find_dein_target(boma: *mut BattleObjectModuleAccessor) -> Option<(f32
 // Rets everything dein can target & their aim_ys
 unsafe fn dein_candidates(owner_id: u32) -> Vec<(*mut BattleObjectModuleAccessor, f32)> {
     let mut out = Vec::new();
-    for i in 0..lua_bind::FighterManager::total_fighter_num(singletons::FighterManager()) {
+    for i in 0..lua_bind::FighterManager::entry_count(singletons::FighterManager()) {
         // Ignore owner and inactive
         let id = Fighter::get_id_from_entry_id(i);
         if id == owner_id || !sv_battle_object::is_active(id) {
             continue;
         }
 
-        // Handle popo/nana
+        // Ignore KO'd fighters
         let f_boma = sv_battle_object::module_accessor(id);
-        out.push((f_boma, WorkModule::get_param_float(f_boma, hash40("height"), 0) / 2.0));
+        if StatusModule::status_kind(f_boma) != *FIGHTER_STATUS_KIND_DEAD {
+            out.push((f_boma, WorkModule::get_param_float(f_boma, hash40("height"), 0) / 2.0));
+        }
+
+        // Handle popo/nana
         if smash::app::utility::get_kind(&mut *f_boma) == *FIGHTER_KIND_POPO {
             let partner = WorkModule::get_int(f_boma, *FIGHTER_POPO_INSTANCE_WORK_ID_INT_PARTNER_OBJECT_ID) as u32;
             if partner != 0 && sv_battle_object::is_active(partner) {
                 let p_boma = sv_battle_object::module_accessor(partner);
-                out.push((p_boma, WorkModule::get_param_float(p_boma, hash40("height"), 0) / 2.0));
+                if StatusModule::status_kind(p_boma) != *FIGHTER_STATUS_KIND_DEAD {
+                    out.push((p_boma, WorkModule::get_param_float(p_boma, hash40("height"), 0) / 2.0));
+                }
             }
         }
     }

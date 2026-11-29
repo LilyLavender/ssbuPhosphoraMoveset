@@ -66,7 +66,7 @@ unsafe extern "C" fn zelda_finalloop_main_loop(fighter: &mut L2CFighterCommon) -
     // Trans to end if max distance, max frame, or player stopped
     let stop = dash_frame >= FINAL_DASH_MIN_FRAME && ControlModule::check_button_trigger(boma, *CONTROL_PAD_BUTTON_SPECIAL);
     let travelled = (PostureModule::pos_x(boma) - WorkModule::get_float(boma, FIGHTER_ZELDA_INSTANCE_WORK_ID_FLOAT_FINAL_DASH_START_X)).abs();
-    if travelled >= FINAL_DASH_DISTANCE - 10 * FINAL_DASH_SPEED {
+    if travelled >= FINAL_DASH_DISTANCE - 10.0 * FINAL_DASH_SPEED {
         zelda_final_vanish_se(boma);
     }
     if travelled >= FINAL_DASH_DISTANCE
