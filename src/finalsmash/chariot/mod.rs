@@ -87,6 +87,15 @@ unsafe extern "C" fn zelda_horse_main_loop(weapon: &mut L2CWeaponCommon) -> L2CV
     0.into()
 }
 
+unsafe extern "C" fn zelda_chariot_exec(weapon: &mut L2CWeaponCommon) -> L2CValue {
+    zelda_chariot_follow(weapon);
+    0.into()
+}
+unsafe extern "C" fn zelda_horse_exec(weapon: &mut L2CWeaponCommon) -> L2CValue {
+    zelda_horse_follow(weapon);
+    0.into()
+}
+
 // ACMD
 unsafe extern "C" fn blank_acmd(_agent: &mut L2CAgentBase) {}
 
@@ -95,6 +104,8 @@ pub fn install() {
         .status(Pre, *WEAPON_PIT_CHARIOT_STATUS_KIND_FINAL, zelda_final_article_pre)
         .status(Main, *WEAPON_PIT_CHARIOT_STATUS_KIND_FINAL, zelda_chariot_main)
         .status(End, *WEAPON_PIT_CHARIOT_STATUS_KIND_FINAL, zelda_final_article_end)
+        .status(Exec, *WEAPON_PIT_CHARIOT_STATUS_KIND_FINAL, zelda_chariot_exec)
+        .status(ExecStop, *WEAPON_PIT_CHARIOT_STATUS_KIND_FINAL, zelda_chariot_exec)
         .game_acmd("game_finalattack", blank_acmd, Default)
         .effect_acmd("effect_finalattack", blank_acmd, Default)
         .sound_acmd("sound_finalattack", blank_acmd, Default)
@@ -103,6 +114,8 @@ pub fn install() {
         .status(Pre, *WEAPON_PIT_HORSE_STATUS_KIND_FINAL, zelda_final_article_pre)
         .status(Main, *WEAPON_PIT_HORSE_STATUS_KIND_FINAL, zelda_horse_main)
         .status(End, *WEAPON_PIT_HORSE_STATUS_KIND_FINAL, zelda_final_article_end)
+        .status(Exec, *WEAPON_PIT_HORSE_STATUS_KIND_FINAL, zelda_horse_exec)
+        .status(ExecStop, *WEAPON_PIT_HORSE_STATUS_KIND_FINAL, zelda_horse_exec)
         .game_acmd("game_finalattack", blank_acmd, Default)
         .effect_acmd("effect_finalattack", blank_acmd, Default)
         .sound_acmd("sound_finalattack", blank_acmd, Default)
