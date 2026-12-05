@@ -74,8 +74,7 @@ unsafe extern "C" fn zelda_effect_win3(agent: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    Agent::new("zelda")
-        .set_costume(marked_costumes())
+    Agent::new("phosphora")
         .effect_acmd("effect_appealhil", zelda_effect_appealhil, Default)
         .effect_acmd("effect_appealhir", zelda_effect_appealhir, Default)
         .effect_acmd("effect_appealsl", zelda_effect_appealsl, Default)

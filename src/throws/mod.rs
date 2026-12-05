@@ -380,8 +380,7 @@ unsafe extern "C" fn zelda_effect_catchwait(agent: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    Agent::new("zelda")
-        .set_costume(marked_costumes())
+    Agent::new("phosphora")
         .game_acmd("game_catchattack", zelda_game_catchattack, Default)
         .game_acmd("game_throwf", zelda_game_throwf, Default)
         .effect_acmd("effect_throwf", zelda_effect_throwf, Default)

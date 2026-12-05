@@ -81,7 +81,9 @@ unsafe extern "C" fn zelda_game_speciallw(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 24.0);
     if macros::is_excute(agent) {
         WorkModule::set_int(agent.module_accessor, DEIN_TYPE_BIG, FIGHTER_ZELDA_INSTANCE_WORK_ID_INT_DEIN_TYPE);
-        ArticleModule::generate_article(agent.module_accessor, *FIGHTER_ZELDA_GENERATE_ARTICLE_DEIN, false, -1);
+        if let Some(dein) = dein_article_id() {
+            ArticleModule::generate_article(agent.module_accessor, dein, false, -1);
+        }
     }
     frame(agent.lua_state_agent, 25.0);
     if macros::is_excute(agent) {
@@ -97,8 +99,7 @@ unsafe extern "C" fn zelda_effect_speciallw(agent: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    Agent::new("zelda")
-        .set_costume(marked_costumes())
+    Agent::new("phosphora")
         .status(Main, *FIGHTER_STATUS_KIND_SPECIAL_LW, zelda_speciallw_main)
         .status(Pre, *FIGHTER_STATUS_KIND_SPECIAL_LW, zelda_speciallw_pre)
         .game_acmd("game_speciallw", zelda_game_speciallw, Default)

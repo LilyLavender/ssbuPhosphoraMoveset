@@ -242,8 +242,7 @@ unsafe extern "C" fn zelda_effect_attackairlw(agent: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    Agent::new("zelda")
-        .set_costume(marked_costumes())
+    Agent::new("phosphora")
         .game_acmd("game_attackairn", zelda_game_attackairn, Default)
         .effect_acmd("effect_attackairn", zelda_effect_attackairn, Default)
         .game_acmd("game_attackairf", zelda_game_attackairf, Default)

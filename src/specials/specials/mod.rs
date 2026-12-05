@@ -239,8 +239,7 @@ unsafe extern "C" fn zelda_specials_pre(fighter: &mut L2CFighterCommon) -> L2CVa
 }
 
 pub fn install() {
-    Agent::new("zelda")
-        .set_costume(marked_costumes())
+    Agent::new("phosphora")
         .game_acmd("game_specialsstart", zelda_game_specialsstart, Default)
         .game_acmd("game_specialairsstart", zelda_game_specialsstart, Default)
         .effect_acmd("effect_specialsstart", zelda_effect_specialsstart, Default)

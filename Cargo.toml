@@ -16,7 +16,7 @@ skyline_smash = { git = "https://github.com/ultimate-research/skyline-smash.git"
 smash_script = { git = "https://github.com/WuBoytH/smash-script.git", branch = "development" }
 smashline = { git = "https://github.com/hdr-development/smashline.git" }
 smash_singletons = { git = "https://github.com/WuBoytH/smash_singletons.git" }
-arcropolis-api = { git = "https://github.com/Raytwo/arcropolis_api" }
+dionysus_api = { git = "https://github.com/PropaSmike/ssbu_dionysus", tag = "0.11.1-beta.2" }
 the_csk_collection_api = { git = "https://github.com/Coolsonickirby/the_csk_collection_api.git" }
 param_config = { git = "https://github.com/csharpm7/lib_paramconfig.git"}
 table_const = { git = "https://github.com/WuBoytH/table-const" }

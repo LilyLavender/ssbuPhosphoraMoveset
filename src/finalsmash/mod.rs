@@ -42,10 +42,14 @@ unsafe extern "C" fn zelda_finalloop_main(fighter: &mut L2CFighterCommon) -> L2C
     MotionModule::change_motion(boma, Hash40::new("final_loop"), 0.0, 1.0, false, 0.0, false, false);
 
     // Generate articles
-    ArticleModule::generate_article(boma, FIGHTER_ZELDA_GENERATE_ARTICLE_CHARIOT, false, -1);
-    for side in 0..2 {
-        WorkModule::set_int(boma, side, FIGHTER_ZELDA_INSTANCE_WORK_ID_INT_FINAL_HORSE_SIDE);
-        ArticleModule::generate_article(boma, FIGHTER_ZELDA_GENERATE_ARTICLE_HORSE, false, -1);
+    if let Some(chariot) = chariot_article_id() {
+        ArticleModule::generate_article(boma, chariot, false, -1);
+    }
+    if let Some(horse) = horse_article_id() {
+        for side in 0..2 {
+            WorkModule::set_int(boma, side, FIGHTER_ZELDA_INSTANCE_WORK_ID_INT_FINAL_HORSE_SIDE);
+            ArticleModule::generate_article(boma, horse, false, -1);
+        }
     }
 
     fighter.sub_shift_status_main(L2CValue::Ptr(zelda_finalloop_main_loop as *const () as _))
@@ -80,8 +84,12 @@ unsafe extern "C" fn zelda_finalloop_main_loop(fighter: &mut L2CFighterCommon) -
 
 unsafe extern "C" fn zelda_finalloop_end(fighter: &mut L2CFighterCommon) -> L2CValue {
     let boma = fighter.module_accessor;
-    ArticleModule::remove_exist(boma, FIGHTER_ZELDA_GENERATE_ARTICLE_HORSE, smash::app::ArticleOperationTarget(*ARTICLE_OPE_TARGET_ALL));
-    ArticleModule::remove_exist(boma, FIGHTER_ZELDA_GENERATE_ARTICLE_CHARIOT, smash::app::ArticleOperationTarget(*ARTICLE_OPE_TARGET_ALL));
+    if let Some(horse) = horse_article_id() {
+        ArticleModule::remove_exist(boma, horse, smash::app::ArticleOperationTarget(*ARTICLE_OPE_TARGET_ALL));
+    }
+    if let Some(chariot) = chariot_article_id() {
+        ArticleModule::remove_exist(boma, chariot, smash::app::ArticleOperationTarget(*ARTICLE_OPE_TARGET_ALL));
+    }
     AttackModule::clear_all(boma);
     macros::EFFECT(fighter, Hash40::new("phosphora_teleport_out"), Hash40::new("top"), 0, 2, 0, 0, 0, 0, 3.0, 0, 0, 0, 0, 0, 0, false);
     macros::EFFECT(fighter, Hash40::new("phosphora_teleport_out"), Hash40::new("top"), 0, 6, 30, 0, 0, 0, 3.0, 0, 0, 0, 0, 0, 0, false);
@@ -169,8 +177,7 @@ unsafe extern "C" fn zelda_expression_finalloop(agent: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    Agent::new("zelda")
-        .set_costume(marked_costumes())
+    Agent::new("phosphora")
         .status(Main, *FIGHTER_STATUS_KIND_FINAL, zelda_final_main)
         .status(Main, *FIGHTER_ZELDA_STATUS_KIND_FINAL_LOOP, zelda_finalloop_main)
         .status(End, *FIGHTER_ZELDA_STATUS_KIND_FINAL_LOOP, zelda_finalloop_end)

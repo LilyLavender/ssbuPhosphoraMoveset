@@ -446,8 +446,7 @@ unsafe extern "C" fn zelda_dein_move_pre(weapon: &mut L2CWeaponCommon) -> L2CVal
 }
 
 pub fn install() {
-    Agent::new("zelda_dein")
-        .set_costume(marked_costumes())
+    Agent::new("phosphora_dein")
         .status(Exec, *WEAPON_ZELDA_DEIN_STATUS_KIND_MOVE, zelda_dein_move_exec)
         .status(Main, *WEAPON_ZELDA_DEIN_STATUS_KIND_MOVE, zelda_dein_move_main)
         .status(Pre, *WEAPON_ZELDA_DEIN_STATUS_KIND_MOVE, zelda_dein_move_pre)
@@ -456,10 +455,10 @@ pub fn install() {
         .effect_acmd("effect_move", zelda_dein_effect_move, Default)
         .effect_acmd("effect_tame", zelda_dein_effect_tame, Default)
         .install();
+
     Agent::new("zelda_dein_s")
-        .set_costume(marked_costumes())
-        .game_acmd("game_move", zelda_dein_s_game_move, Default)
-        .effect_acmd("effect_move", zelda_dein_s_effect_move, Default)
-        .sound_acmd("sound_move", zelda_dein_s_sound_move, Default)
+        .game_acmd("game_move_phosphora", zelda_dein_s_game_move, Default)
+        .effect_acmd("effect_move_phosphora", zelda_dein_s_effect_move, Default)
+        .sound_acmd("sound_move_phosphora", zelda_dein_s_sound_move, Default)
         .install();
 }

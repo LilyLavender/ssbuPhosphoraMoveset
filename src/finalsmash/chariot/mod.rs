@@ -100,7 +100,7 @@ unsafe extern "C" fn zelda_horse_exec(weapon: &mut L2CWeaponCommon) -> L2CValue 
 unsafe extern "C" fn blank_acmd(_agent: &mut L2CAgentBase) {}
 
 pub fn install() {
-    Agent::new("zelda_chariot")
+    Agent::new("phosphora_chariot")
         .status(Pre, *WEAPON_PIT_CHARIOT_STATUS_KIND_FINAL, zelda_final_article_pre)
         .status(Main, *WEAPON_PIT_CHARIOT_STATUS_KIND_FINAL, zelda_chariot_main)
         .status(End, *WEAPON_PIT_CHARIOT_STATUS_KIND_FINAL, zelda_final_article_end)
@@ -110,7 +110,7 @@ pub fn install() {
         .effect_acmd("effect_finalattack", blank_acmd, Default)
         .sound_acmd("sound_finalattack", blank_acmd, Default)
         .install();
-    Agent::new("zelda_horse")
+    Agent::new("phosphora_horse")
         .status(Pre, *WEAPON_PIT_HORSE_STATUS_KIND_FINAL, zelda_final_article_pre)
         .status(Main, *WEAPON_PIT_HORSE_STATUS_KIND_FINAL, zelda_horse_main)
         .status(End, *WEAPON_PIT_HORSE_STATUS_KIND_FINAL, zelda_final_article_end)

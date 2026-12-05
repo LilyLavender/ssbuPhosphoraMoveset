@@ -121,8 +121,7 @@ unsafe extern "C" fn zelda_check_special_hi_uniq(fighter: &mut L2CFighterCommon)
 }
 
 pub fn install() {
-    Agent::new("zelda")
-        .set_costume(marked_costumes())
+    Agent::new("phosphora")
         .on_start(zelda_on_start)
         .on_line(Main, zelda_frame)
         .install();

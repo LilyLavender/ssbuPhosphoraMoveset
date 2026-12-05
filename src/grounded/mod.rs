@@ -146,8 +146,7 @@ unsafe extern "C" fn zelda_effect_attackdash(agent: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    Agent::new("zelda")
-        .set_costume(marked_costumes())
+    Agent::new("phosphora")
         .game_acmd("game_attack11", zelda_game_attack11, Default)
         .effect_acmd("effect_attack11", zelda_effect_attack11, Default)
         .sound_acmd("sound_attack11", zelda_sound_attack11, Default)
