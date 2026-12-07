@@ -53,6 +53,10 @@ const WEAPON_ZELDA_DEIN_STATUS_WORK_ID_INIT_SPEED_Y : i32 = 0x8;
 // Chariot/Horse
 pub fn chariot_article_id() -> Option<i32> { PHOSPHORA.article("chariot").index() }
 pub fn horse_article_id() -> Option<i32> { PHOSPHORA.article("horse").index() }
+fn article_generate_id(article: &str, source_kind: i32) -> Option<i32> {
+    let clone = smashline::clone_weapon("zelda", format!("phosphora_{}", article), source_kind, false);
+    (PHOSPHORA.article(article).weapon_kind() == Some(clone.weapon_id)).then_some(clone.generate_id)
+}
 const FIGHTER_ZELDA_INSTANCE_WORK_ID_INT_FINAL_HORSE_SIDE : i32 = 0x100000C6;
 const FIGHTER_ZELDA_INSTANCE_WORK_ID_INT_FINAL_DASH_FRAME : i32 = 0x100000C7;
 const FIGHTER_ZELDA_INSTANCE_WORK_ID_FLOAT_FINAL_DASH_START_X : i32 = 0x50;
@@ -83,11 +87,10 @@ extern "C" fn mods_mounted() {
     };
 
     param_config::disable_kirby_copy(kind, vec![-1]);
-    if let Some(dein) = dein_article_id() {
-        smashline::update_weapon_count(*FIGHTER_KIND_ZELDA, dein, DEIN_MAX_COUNT);
-    }
-    if let Some(horse) = horse_article_id() {
-        smashline::update_weapon_count(*FIGHTER_KIND_ZELDA, horse, 2);
+    for (article, source, count) in [("dein", *WEAPON_KIND_ZELDA_DEIN, DEIN_MAX_COUNT), ("horse", *WEAPON_KIND_PIT_HORSE, 2)] {
+        if let Some(id) = article_generate_id(article, source) {
+            smashline::update_weapon_count(*FIGHTER_KIND_ZELDA, id, count);
+        }
     }
     for (name, value) in [
         ("walk_accel_mul", PARAM_WALK_ACCEL_MUL),
