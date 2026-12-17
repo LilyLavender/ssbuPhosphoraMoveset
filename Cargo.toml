@@ -1,6 +1,6 @@
 [package]
 name = "phosphora_moveset"
-version = "0.1.0"
+version = "2.1.0"
 authors = ["LilyLambda"]
 edition = "2018"
 
@@ -12,13 +12,19 @@ crate-type = ["cdylib"]
 
 [dependencies]
 skyline = { git = "https://github.com/ultimate-research/skyline-rs.git" }
-skyline_smash = { git = "https://github.com/blu-dev/skyline-smash.git", features = ["weak_l2cvalue"] }
-smash_script = { git = "https://github.com/blu-dev/smash-script.git", branch = "development" }
+skyline_smash = { git = "https://github.com/ultimate-research/skyline-smash.git", features = ["weak_l2cvalue"] }
+smash_script = { git = "https://github.com/WuBoytH/smash-script.git", branch = "development" }
 smashline = { git = "https://github.com/hdr-development/smashline.git" }
 smash_singletons = { git = "https://github.com/WuBoytH/smash_singletons.git" }
 arcropolis-api = { git = "https://github.com/Raytwo/arcropolis_api" }
-the_csk_collection_api = { git = "https://github.com/Coolsonickirby/the_csk_collection_api" }
+the_csk_collection_api = { git = "https://github.com/Coolsonickirby/the_csk_collection_api.git" }
 param_config = { git = "https://github.com/csharpm7/lib_paramconfig.git"}
+table_const = { git = "https://github.com/WuBoytH/table-const" }
+
+[build-dependencies]
+uuid = "=1.20.0"
+indexmap = "=2.13.1"
+unicode-segmentation = "=1.12.0"
 
 [profile.dev]
 panic = "abort"
